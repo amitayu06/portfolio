@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Family Portfolio</title>
+<style>
+:root{
+  --page:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;
+  --ring:rgba(11,11,11,.10);--up:#006c10;--down:#c02f30;--bar:#257de0;--barneg:#dc3c3d;--hdr:#0f2742;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#7b5cd6;--hu:37,125,224;--hd:220,60,61;}
+@media(prefers-color-scheme:dark){:root{
+  --page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;
+  --ring:rgba(255,255,255,.10);--up:#53c556;--down:#ff7b7c;--bar:#519ced;--barneg:#f06a6b;--hdr:#0a1a2e;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#9a7ae6;--hu:51,140,237;--hd:235,98,99;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--hdr);color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:18px;font-weight:600}
+header .sub{font-size:12px;opacity:.75;margin-top:2px}
+main{max-width:1040px;margin:0 auto;padding:12px 12px 40px}
+.card{background:var(--card);border:1px solid var(--ring);border-radius:12px;padding:14px;margin-bottom:12px;min-width:0}
+.tabs{display:flex;gap:0;overflow-x:auto;white-space:nowrap;border-bottom:1px solid var(--grid);margin-bottom:12px}
+.tabs button{border:0;background:none;color:var(--ink2);padding:10px 12px;flex:none;font:inherit;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--bar)}
+.toggle{display:inline-flex;border:1px solid var(--ring);border-radius:10px;overflow:hidden;background:var(--card)}
+.toggle button{border:0;background:none;color:var(--ink2);padding:8px 16px;font:inherit;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--card);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--card);border:1px solid var(--ring);border-radius:12px;padding:12px}
+.kpi .l{font-size:12px;color:var(--ink2)}.kpi .v{font-size:22px;font-weight:600;margin-top:2px}.kpi .s{font-size:13px;margin-top:2px}
+.up{color:var(--up)}.down{color:var(--down)}
+h2{font-size:13px;margin:0 0 10px;color:var(--ink2);font-weight:600;letter-spacing:.03em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.fund{padding:10px 0;border-top:1px solid var(--grid)}.fund:first-of-type{border-top:0;padding-top:0}
+.fund .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.fund .nm{font-weight:600}.fund .cat{font-size:12px;color:var(--ink2)}
+.fund .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px 12px;margin-top:6px;font-size:13px}
+.fund .grid span{display:block;color:var(--ink2);font-size:11px}
+.alloc .row{display:grid;grid-template-columns:140px 1fr 52px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.trk{height:10px;background:var(--grid);border-radius:5px}
+.alloc .trk{height:10px;background:var(--grid);border-radius:5px}
+.alloc .fill{height:10px;background:var(--bar);border-radius:0 4px 4px 0}
+.alloc .pc{text-align:right;font-variant-numeric:tabular-nums}
+.host{position:relative}
+svg{display:block;max-width:100%}
+svg text{fill:var(--ink2);font:11px system-ui,sans-serif}
+svg text.val{fill:var(--ink);font-weight:600}
+.bar{cursor:pointer}.bar:hover,.bar:focus{opacity:.75;outline:none}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--ring);box-shadow:0 2px 8px rgba(0,0,0,.18);border-radius:8px;padding:6px 10px;font-size:12px;display:none;white-space:nowrap;z-index:5}
+.tip .d{color:var(--ink2);margin-bottom:3px}
+.tip .r{display:flex;align-items:center;gap:6px;margin-top:2px}
+.tip .k{width:12px;height:0;border-top:2px solid}
+.tip b{font-size:13px}
+.legend{font-size:12px;color:var(--ink2);margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:16px;height:0;border-top:2px solid}
+.tbtn{float:right;font-size:12px;color:var(--ink2);background:none;border:1px solid var(--ring);border-radius:8px;padding:3px 10px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 6px;text-align:right;border-top:1px solid var(--grid);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600;font-size:12px;position:sticky;top:0;background:var(--card)}
+td.t,th.t{text-align:left;white-space:normal;min-width:90px;max-width:260px}
+.scroll{overflow:auto;max-height:70vh}
+.heat td{text-align:center;border:2px solid var(--card);border-radius:4px}
+.heat td:first-child{text-align:left;border-color:transparent}
+#gate{max-width:380px;margin:60px auto;text-align:center}
+#gate input{width:100%;padding:10px;font:inherit;border:1px solid var(--ring);border-radius:8px;background:var(--card);color:var(--ink);margin:10px 0}
+#gate button{padding:9px 18px;font:inherit;border:0;border-radius:8px;background:#2370cd;color:#fff;cursor:pointer}
+.err{color:var(--down);font-size:13px;min-height:18px}
+.top2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.lnk{background:none;border:0;color:var(--ink2);cursor:pointer;font-size:12px;text-decoration:underline}
+.faded{opacity:.5;transition:opacity .2s}
+select{font:inherit;padding:8px 10px;border:1px solid var(--ring);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}
+.note{font-size:12px;color:var(--ink2);margin-top:6px}
+.bl.pick,.fund.pick,.kpi.pick{cursor:pointer}.bl.pick:hover .top span,.fund.pick:hover .nm{text-decoration:underline}.kpi.pick:hover{border-color:var(--bar)}
+.bl.pick:focus-visible,.fund.pick:focus-visible,.th.sortable:focus-visible{outline:2px solid var(--bar);outline-offset:2px}
+[hidden]{display:none!important}
+mark{background:rgba(var(--hu),.28);color:inherit;border-radius:3px;padding:0 1px}
+.drill{cursor:pointer}.drill:hover{text-decoration:underline}
+th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}
+th[aria-sort=ascending]::after{content:" ▲";font-size:9px}th[aria-sort=descending]::after{content:" ▼";font-size:9px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:12px;padding:4px 10px;border:1px solid var(--ring);border-radius:99px;background:var(--card);color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{color:var(--ink);border-color:var(--ink2);font-weight:600}.chip[aria-pressed=false]{opacity:.5}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}
+.toolbar label{font-size:12px;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+input[type=date]{font:inherit;padding:6px 8px;border:1px solid var(--ring);border-radius:8px;background:var(--card);color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+#drawer{position:fixed;inset:0;z-index:50;display:none}#drawer.open{display:block}
+#drawer .bk{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+#drawer .pn{position:absolute;top:0;right:0;bottom:0;width:min(580px,100%);background:var(--page);overflow:auto;padding:14px 14px 40px;box-shadow:-4px 0 24px rgba(0,0,0,.3)}
+#drawer .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+#drawer .x{font-size:26px;line-height:1;background:none;border:0;color:var(--ink2);cursor:pointer;padding:2px 8px}
+#drawer .shh{margin-top:0}
+.shh{font-size:20px;font-weight:600;margin:12px 0 2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.tile{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--ring);border-radius:12px;padding:14px;cursor:pointer}
+.tile:hover,.tile:focus-visible{border-color:var(--bar);outline:none}
+.tile .ti{font-size:24px;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:var(--page);flex:none}
+.tile .tn{font-weight:600}.tile .tb{font-size:12px;color:var(--ink2);margin-top:2px}
+.bl{padding:8px 0;border-top:1px solid var(--grid)}.bl:first-child{border-top:0;padding-top:0}
+.bl .top{display:flex;justify-content:space-between;gap:12px;font-size:13px}.bl .top b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bl .trk{height:6px;background:var(--grid);border-radius:3px;margin-top:6px}.bl .fill{height:6px;background:var(--bar);border-radius:3px}
+.fund .nv2{font-weight:700;font-size:17px;white-space:nowrap}
+.notes{display:grid;gap:10px}.nc{display:flex;gap:12px;background:var(--card);border:1px solid var(--ring);border-radius:12px;padding:14px}
+.nc .nb{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bar);color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px}
+.nc .nt2{line-height:1.5;white-space:pre-wrap}
+.srch{font:inherit;padding:8px 10px;border:1px solid var(--ring);border-radius:8px;background:var(--card);color:var(--ink);min-width:200px;flex:1;max-width:340px}
+.nt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--grid)}
+.nt:first-child{border-top:0;padding-top:0}
+.nt .nm{font-weight:600;line-height:1.3}.nt .dt{font-size:12px;color:var(--ink2);margin-top:2px}
+.nt .rt{text-align:right;flex:none}.nt .nv{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.nt .pl{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--grid);color:var(--ink2);font-variant-numeric:tabular-nums}
+.nt .pl.up{color:var(--up)}.nt .pl.down{color:var(--down)}
+.nt.skel{opacity:.5}.nt.flash{background:rgba(var(--hu),.10);transition:background .6s}
+.nt .er{color:var(--down);font-size:13px}.nt .er u{cursor:pointer}
+@media(max-width:520px){.alloc .row{grid-template-columns:100px 1fr 46px}.kpi .v{font-size:19px}}
+</style>
+</head>
+<body>
+<header><h1>Family Portfolio</h1><div class="sub" id="sub">Loading…</div></header>
+
+<div id="gate" hidden class="card">
+  <h2>ENTER ACCESS KEY</h2>
+  <input id="keyIn" type="password" placeholder="Access key" autocomplete="current-password">
+  <div class="err" id="gateErr"></div>
+  <button id="keyBtn">Unlock</button>
+  <p style="font-size:12px;color:var(--ink2)">Saved only in this browser.</p>
+</div>
+
+<main id="app" hidden>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-t="nav" aria-selected="true">Nav Tracker</button>
+    <button role="tab" data-t="dash" aria-selected="false">Dashboard</button>
+    <button role="tab" data-t="hold" aria-selected="false">Holdings</button>
+    <button role="tab" data-t="perf" aria-selected="false">Performance</button>
+    <button role="tab" data-t="sheets" aria-selected="false">All sheets</button>
+  </div>
+
+  <div id="ownerBar" class="top2">
+    <div class="toggle" role="group" aria-label="Owner">
+      <button data-w="all" aria-pressed="true">Combined</button>
+      <button data-w="r" aria-pressed="false">Rishi</button>
+      <button data-w="m" aria-pressed="false">Mou</button>
+    </div>
+    <div><button class="lnk" id="refresh">Refresh</button> · <button class="lnk" id="lock">Lock</button></div>
+  </div>
+
+  <div id="fundBar" class="card" style="padding:10px 12px" hidden><div class="toolbar" style="margin:0"><span class="note" style="margin:0">Funds</span><div id="fundChips"></div><span class="note" style="margin:0">tap to hide / show</span></div></div>
+
+  <section id="p-nav">
+    <div class="card">
+      <div class="top2"><h2 style="margin:0">LATEST NAV</h2><span class="note" id="ntStatus" style="margin:0">Loading…</span></div>
+      <div class="toolbar" style="margin:10px 0 0"><div id="ntChips"></div><div class="toggle" id="ntSort" role="group" aria-label="Sort"><button data-s="def" aria-pressed="true">Default order</button><button data-s="best" aria-pressed="false">Best today</button><button data-s="worst" aria-pressed="false">Worst today</button></div></div>
+      <div id="ntList" style="margin-top:10px"></div>
+      <div class="note">Source: mfnav.in + mfapi.in + AMFI, newest NAV wins. Use Refresh (top right) to reload.</div>
+    </div>
+  </section>
+
+  <section id="p-dash" hidden>
+    <div class="card" id="dashBar"><div class="toolbar" style="margin:0"><div class="toggle" id="dashRange" role="group" aria-label="Range"><button data-r="7" aria-pressed="false">7 days</button><button data-r="30" aria-pressed="false">30 days</button><button data-r="all" aria-pressed="true">All</button></div>
+      <label>From <input type="date" id="dFrom"></label><label>To <input type="date" id="dTo"></label><button class="lnk" id="dReset">Reset filters</button></div>
+      <div class="note">Dates apply to every chart. The fund chips above filter the KPIs, allocation, P&amp;L, NAV chart and heat-map; portfolio value and daily change are always for the whole portfolio.</div></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card"><h2>PORTFOLIO VALUE</h2><div class="host" id="cValue"></div></div>
+    <div class="card"><h2>FUND NAV SINCE 17-NOV BASELINE (= 100)</h2><div class="host" id="cRebase"></div><div class="legend" id="lgRebase"></div></div>
+    <div class="cols">
+      <div class="card"><h2>P&amp;L BY FUND</h2><div class="host" id="cPL"></div></div>
+      <div class="card alloc"><h2>ALLOCATION</h2><div id="alloc"></div></div>
+    </div>
+    <div class="card">
+      <button class="tbtn" id="tbl">Table view</button>
+      <h2>DAILY PORTFOLIO CHANGE (%)</h2>
+      <div class="host" id="cDaily"></div>
+      <div class="legend" id="lgDaily"><span><i style="border-color:var(--bar);border-top-width:8px"></i>Up day</span><span><i style="border-color:var(--barneg);border-top-width:8px"></i>Down day</span></div>
+      <div class="scroll" id="tableView" hidden></div>
+    </div>
+    <div class="card"><h2 id="heatT">DAILY % CHANGE BY FUND — LAST 10 DAYS</h2><div class="scroll" id="heat"></div></div>
+  </section>
+
+  <section id="p-hold" hidden>
+    <div class="card"><h2>HOLDINGS</h2>
+      <div class="toolbar"><label>Sort <select id="hSort"><option value="val">Value</option><option value="pl">P&amp;L ₹</option><option value="ret">Return %</option><option value="today">Today ₹</option><option value="todayp">Today %</option><option value="name">Name</option></select></label>
+        <label>Show <select id="hShow"><option value="all">All funds</option><option value="up">In profit</option><option value="down">In loss</option></select></label>
+        <span class="note" style="margin:0">Click a fund name for its detail</span></div>
+      <div id="funds"></div></div>
+    <div class="card"><h2>FUND vs BENCHMARK — TODAY</h2><div id="bench"></div></div>
+  </section>
+
+  <section id="p-perf" hidden>
+    <div class="card"><h2>TRAILING RETURNS</h2><div class="scroll" id="trTable"></div>
+      <div class="note" id="trNote"></div></div>
+    <div class="card">
+      <div class="top2"><div class="toggle" role="group" aria-label="Range" id="rangeBar">
+        <button data-r="30" aria-pressed="false">30 days</button>
+        <button data-r="90" aria-pressed="true">90 days</button>
+        <button data-r="180" aria-pressed="false">6 months</button>
+        <button data-r="365" aria-pressed="false">1 year</button>
+        <button data-r="all" aria-pressed="false">All</button></div>
+        <span class="note" id="pfNote"></span></div>
+      <div class="toolbar" style="margin:10px 0 0"><label>From <input type="date" id="pfFrom"></label><label>To <input type="date" id="pfTo"></label><span class="note" style="margin:0">or use the buttons · tap a fund chip to hide / show it</span></div>
+      <div id="pfChips" style="margin-top:10px"></div>
+    </div>
+    <div class="card"><h2>GROWTH OF 100 — FUNDS vs INDEX</h2><div class="host" id="cPerf"></div><div class="legend" id="lgPerf"></div></div>
+    <div class="card"><h2>DRAWDOWN FROM PEAK (UNDERWATER)</h2><div class="host" id="cDD"></div></div>
+    <div class="card"><div class="top2"><h2>DAILY % CHANGE — PICK A FUND</h2><select id="pfFund" aria-label="Fund"></select></div><div class="host" id="cDay"></div>
+      <div class="legend"><span><i style="border-color:var(--bar);border-top-width:8px"></i>Up day</span><span><i style="border-color:var(--barneg);border-top-width:8px"></i>Down day</span></div></div>
+    <div class="card"><h2>RISK &amp; RECOVERY — SELECTED RANGE</h2><div class="scroll" id="pfTable"></div>
+      <div class="note"><b>Max drawdown</b>: biggest fall from a peak to the next low. <b>Recovered</b>: how much of that fall has been won back since the low (100% = back at or above the old peak). <b>Volatility</b>: daily swings scaled to a year. <b>Return ÷ Max DD</b>: return earned per unit of worst fall.</div></div>
+    <div class="card"><h2>TOTAL RETURN OVER THE RANGE</h2><div class="host" id="cRet"></div></div>
+    <div class="card"><h2>DAY-BY-DAY % CHANGE — SELECTED RANGE</h2><div class="scroll" id="pfHeat"></div></div>
+  </section>
+
+  <section id="p-sheets" hidden>
+    <div id="shHome"></div>
+    <div id="shDetail" hidden>
+      <div class="top2"><button class="lnk" id="shBack">← All sheets</button>
+        <div class="toggle" id="shMode" role="group" aria-label="View"><button data-m="dash" aria-pressed="true">Dashboard</button><button data-m="raw" aria-pressed="false">Raw table</button></div></div>
+      <div class="shh" id="shTitle"></div><div class="note" id="shSub" style="margin:0 0 12px"></div>
+      <div id="shBody"></div>
+    </div>
+    <div class="note" id="shNote"></div>
+  </section>
+</main>
+
+<div id="drawer" aria-hidden="true"><div class="bk"></div>
+  <div class="pn" role="dialog" aria-modal="true" aria-labelledby="dwT"><div class="hd"><div><div class="shh" id="dwT"></div><div class="note" id="dwS" style="margin:2px 0 0"></div></div><button class="x" id="dwX" aria-label="Close">×</button></div><div id="dwB"></div></div></div>
+
+<script>
+/* ====== CONFIG ====== */
+const API = "https://script.google.com/macros/s/AKfycbwmAOlORXyObBkpRY_GlgP_nM5d1gM_QP75yTWsvNfuvHaWdT9CfWlxcuDEwfrZ_dOAAA/exec";
+/* ==================== */
+const MOCK = new URLSearchParams(location.search).has("mock");
+const $ = id => document.getElementById(id);
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const sgn = n => (n>0.5?"+":n<-0.5?"−":"");
+const sgnP = n => (n>=0.00005?"+":n<=-0.00005?"−":"");
+const inrS = n => sgn(n)+"₹"+Math.abs(Math.round(n)).toLocaleString("en-IN");
+const pct = (n,d=2) => sgnP(n)+Math.abs(n*100).toFixed(d)+"%";
+const clsP = n => n>=0.00005?"up":n<=-0.00005?"down":"";
+const cls = n => n>0.5?"up":n<-0.5?"down":"";
+const NS="http://www.w3.org/2000/svg";
+let DATA=null, SHEETS=null, WHO="all", TAB="nav";
+
+function el(tag, props, kids){const e=document.createElement(tag);
+  if(props) for(const k in props){ if(k==="text") e.textContent=props[k]; else if(k==="cls") e.className=props[k]; else e.setAttribute(k,props[k]); }
+  (kids||[]).forEach(c=>e.appendChild(c)); return e;}
+const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+function fetchJson(view){
+  if(MOCK) return fetch(view==="sheets"?"mock_sheets.json":"mock.json").then(r=>r.json());
+  const key=localStorage.getItem("pfKey")||"";
+  return fetch(API+"?view="+view+"&key="+encodeURIComponent(key)).then(r=>r.json());
+}
+/* ---------- only show funds I am invested in ---------- */
+const EXITED=/abakkus|whiteoak|bank of india|bajaj/i;   // exited funds: hidden everywhere on the page
+const isExited=t=>typeof t==="string"&&t.length<45&&EXITED.test(t);
+function dropCols(hd,rows){const keep=[];(hd||[]).forEach((h,i)=>{if(i===0||!isExited(String(h)))keep.push(i);});
+  return [keep.map(i=>hd[i]),(rows||[]).map(r=>keep.map(i=>r[i]))];}
+function cleanData(j){
+  j.holdings=(j.holdings||[]).filter(h=>(h.rUnits||0)+(h.mUnits||0)>0&&!isExited(String(h.name)));
+  [j.dailyHeaders,j.daily]=dropCols(j.dailyHeaders,j.daily);
+  [j.navHeaders,j.nav]=dropCols(j.navHeaders,j.nav);
+  return j;}
+function cleanSheets(list){
+  return (list||[]).map(s=>{
+    const rows=s.rows||[],cols=new Set();
+    rows.slice(0,1).forEach(r=>r.forEach((x,c)=>{if(c>0&&isExited(x))cols.add(c);}));   // header row only
+    let out=rows.map(r=>r.filter((_,c)=>!cols.has(c)));
+    out=out.filter((r,i)=>!(i>0&&(isExited(r[0])||(/^\d+$/.test(String(r[0]).trim())&&isExited(r[1])))));          // drop whole rows for exited funds (e.g. Fund Snapshot)
+    return Object.assign({},s,{rows:out});});}
+async function load(){
+  $("app").classList.add("faded");
+  try{
+    if(!MOCK && !localStorage.getItem("pfKey")){ showGate(); return; }
+    if(!MOCK && API.startsWith("PASTE")) throw new Error("API URL not set in index.html");
+    const j=await fetchJson("portfolio");
+    if(!j.ok){ if(j.error==="unauthorized"){ localStorage.removeItem("pfKey"); showGate("Wrong key"); return; } throw new Error(j.error); }
+    DATA=cleanData(j); SHEETS=null; $("gate").hidden=true; $("app").hidden=false; render(); if(TAB==="sheets") loadSheets();
+  }catch(e){ $("sub").textContent="Error: "+e.message; }
+  $("app").classList.remove("faded");
+}
+function showGate(msg){ $("app").hidden=true; $("gate").hidden=false; $("gateErr").textContent=msg||""; $("sub").textContent="Locked"; }
+
+function calc(h){
+  const inv = WHO==="r"?h.rInv : WHO==="m"?h.mInv : h.rInv+h.mInv;
+  const units = WHO==="r"?h.rUnits : WHO==="m"?h.mUnits : h.rUnits+h.mUnits;
+  const val=units*h.nav;
+  return {inv,units,val,pl:val-inv,dchg:h.prev>0?units*(h.nav-h.prev):0};
+}
+const SER=["--s1","--s2","--s3","--s4","--s5","--s6"];
+const dmy=s=>{const p=s.split("-");return new Date(+p[2],+p[1]-1,+p[0]).getTime();};
+
+const FUND_HIDE=new Set(),DASH={range:"all",from:"",to:""};
+const fid=h=>keyOf(h.name)||h.name;
+function dashBounds(){const d=DATA.daily||[];if(!d.length)return[-Infinity,Infinity];const last=dmy(d[d.length-1][0]);let f=-Infinity,t=Infinity;
+  if(DASH.range==="custom"){if(DASH.from)f=ymd(DASH.from);if(DASH.to)t=ymd(DASH.to);}else if(DASH.range!=="all")f=last-(+DASH.range)*86400000;return[f,t];}
+function dashDaily(){const d=DATA.daily||[],[f,t]=dashBounds(),r=d.filter(x=>{const v=dmy(x[0]);return v>=f&&v<=t;});return r.length?r:d.slice(-2);}
+function syncDash(){document.querySelectorAll("#dashRange button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.r===DASH.range)));$("dFrom").value=DASH.from;$("dTo").value=DASH.to;}
+function buildFundChips(){
+  const items=DATA.holdings.map(h=>({id:fid(h),label:h.name.replace(/ (Small ?Cap )?Fund$/i,""),color:colorOfKey(keyOf(h.name))}));
+  (DATA.navHeaders||[]).forEach(h=>{const k=keyOf(String(h));if(k==="M"||k==="S")items.push({id:k,label:k==="M"?"Midcap 150 (idx)":"Smallcap 250 (idx)",color:colorOfKey(k)});});
+  $("fundChips").replaceChildren(chipBar(items,FUND_HIDE,()=>render()));
+  const d=DATA.daily||[];if(d.length){["dFrom","dTo"].forEach(i=>{$(i).min=toIso(d[0][0]);$(i).max=toIso(d[d.length-1][0]);});}
+}
+function render(){
+  const rowsAll=DATA.holdings.map(h=>({h,c:calc(h)}));
+  let rows=rowsAll.filter(r=>!FUND_HIDE.has(fid(r.h)));if(!rows.length){DATA.holdings.forEach(h=>FUND_HIDE.delete(fid(h)));rows=rowsAll;}
+  buildFundChips();syncDash();$("fundBar").hidden=!(TAB==="dash"||TAB==="hold");
+  const T=rows.reduce((a,r)=>({inv:a.inv+r.c.inv,val:a.val+r.c.val,pl:a.pl+r.c.pl,dchg:a.dchg+r.c.dchg}),{inv:0,val:0,pl:0,dchg:0});
+  const prevVal=T.val-T.dchg, navDate=DATA.holdings.map(h=>h.navDate).sort().pop();
+  $("sub").textContent="NAV as of "+navDate+" · updated "+new Date(DATA.generatedAt).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
+
+  const k=$("kpis"); k.replaceChildren();
+  const kpi=(l,v,s,c,x)=>k.appendChild(el("div",Object.assign({cls:"kpi"+(x?" pick":"")},x||{}),[el("div",{cls:"l",text:l}),el("div",{cls:"v",text:v}),el("div",{cls:"s "+(c||""),text:s||""})]));
+  kpi("Portfolio value",inr(T.val),"Invested "+inr(T.inv)+(rows.length<rowsAll.length?" · "+rows.length+" of "+rowsAll.length+" funds":""));
+  const dd0=DATA.daily||[],lastDay=dd0.length?dd0[dd0.length-1][0]:null;
+  kpi("Today's change",inrS(T.dchg),pct(prevVal?T.dchg/prevVal:0),cls(T.dchg),lastDay?{"data-day":lastDay,role:"button","aria-label":"Details for the latest day"}:null);
+  kpi("Overall P&L",inrS(T.pl),pct(T.inv?T.pl/T.inv:0),cls(T.pl));
+
+  const f=$("funds"); f.replaceChildren();
+  const hv=$("hShow").value,hs=$("hSort").value,dp=h=>h.prev>0?(h.nav-h.prev)/h.prev:0;
+  const hRows=rows.filter(({c})=>hv==="up"?c.pl>0:hv==="down"?c.pl<0:true).sort((x,y)=>hs==="name"?x.h.name.localeCompare(y.h.name):hs==="pl"?y.c.pl-x.c.pl:hs==="ret"?(y.c.inv?y.c.pl/y.c.inv:0)-(x.c.inv?x.c.pl/x.c.inv:0):hs==="today"?y.c.dchg-x.c.dchg:hs==="todayp"?dp(y.h)-dp(x.h):y.c.val-x.c.val);
+  if(!hRows.length)f.textContent="No funds match this filter";
+  hRows.forEach(({h,c})=>{
+    const d=h.prev>0?(h.nav-h.prev)/h.prev:0;
+    const g=(l,v,cl)=>el("div",null,[el("span",{text:l}),el("b",{text:v,cls:cl||""})]);
+    f.appendChild(el("div",{cls:"fund"},[
+      el("div",{cls:"top"},[el("div",null,[el("div",Object.assign({text:h.name},fka(h.name,"nm"))),el("div",{cls:"cat",text:h.cat+" · "+h.code})]),el("div",{cls:clsP(d),text:"NAV "+h.nav.toFixed(3)+" ("+pct(d)+")"})]),
+      el("div",{cls:"grid"},[g("Value",inr(c.val)),g("Invested",inr(c.inv)),g("P&L",inrS(c.pl)+" · "+pct(c.inv?c.pl/c.inv:0),cls(c.pl)),g("Today",inrS(c.dchg),cls(c.dchg)),g("Units",c.units.toLocaleString("en-IN",{maximumFractionDigits:3}))])]));
+  });
+
+  const a=$("alloc"); a.replaceChildren();
+  rows.slice().sort((x,y)=>y.c.val-x.c.val).forEach(({h,c})=>{
+    const p=T.val?c.val/T.val:0, fill=el("div",{cls:"fill"}); fill.style.width=(p*100).toFixed(1)+"%";
+    a.appendChild(el("div",{cls:"row"},[el("div",Object.assign({text:h.name.replace(/ Fund$/,"")},fka(h.name,""))),el("div",{cls:"trk"},[fill]),el("div",{cls:"pc",text:(p*100).toFixed(1)+"%"})]));
+  });
+
+  const b=$("bench"); b.replaceChildren();
+  const tb=el("table"); tb.appendChild(el("tr",null,[el("th",{text:"Fund"}),el("th",{text:"NAV"}),el("th",{text:"Change"})]));
+  rows.forEach(({h})=>{const d=h.prev>0?(h.nav-h.prev)/h.prev:0;
+    tb.appendChild(el("tr",null,[el("td",Object.assign({text:h.name.replace(/ Fund$/,"")},fka(h.name,""))),el("td",{text:h.nav.toFixed(3)}),el("td",{text:pct(d),cls:clsP(d)})]));});
+  (DATA.benchmarks||[]).forEach(x=>{const d=x.prev>0?(x.nav-x.prev)/x.prev:0;
+    tb.appendChild(el("tr",null,[el("td",{text:x.name+" (benchmark)"}),el("td",{text:x.nav.toFixed(3)}),el("td",{text:pct(d),cls:clsP(d)})]));});
+  b.appendChild(el("div",{cls:"scroll"},[tb]));
+
+  drawCharts(rows);
+}
+
+/* ---------- generic line chart with crosshair + one tooltip for all series ---------- */
+function lineChart(host,o){
+  host.replaceChildren();
+  const W=host.clientWidth||600,Hh=o.h||220,m={l:o.ml||50,r:12,t:10,b:26}, n=o.labels.length;
+  if(!n){host.textContent="No data yet";return;}
+  const svg=mk("svg",{viewBox:`0 0 ${W} ${Hh}`,width:W,height:Hh,role:"img","aria-label":o.title});
+  let all=[];o.series.forEach(s=>s.values.forEach(v=>{if(v!==null&&isFinite(v))all.push(v);}));
+  if(o.base!=null)all.push(o.base);
+  let lo=Math.min(...all),hi=Math.max(...all); if(lo===hi){lo-=1;hi+=1;}
+  const pad=(hi-lo)*.08;lo-=pad;hi=o.cap!=null?o.cap:hi+pad;
+  const x=i=>m.l+(W-m.l-m.r)*(n===1?.5:i/(n-1)), y=v=>m.t+(Hh-m.t-m.b)*(1-(v-lo)/(hi-lo));
+  for(let t=0;t<=4;t++){const v=lo+(hi-lo)*t/4;
+    svg.appendChild(mk("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:"var(--grid)"}));
+    const tx=mk("text",{x:m.l-6,y:y(v)+4,"text-anchor":"end"});tx.textContent=o.yfmt(v);svg.appendChild(tx);}
+  if(o.base!=null)svg.appendChild(mk("line",{x1:m.l,x2:W-m.r,y1:y(o.base),y2:y(o.base),stroke:"var(--axis)","stroke-width":1.5}));
+  const step=Math.max(1,Math.ceil(n/7));
+  o.labels.forEach((l,i)=>{if((i%step===0&&(n-1-i>=step*.6||i===n-1))||i===n-1){const t=mk("text",{x:x(i),y:Hh-8,"text-anchor":i===0?"start":i===n-1?"end":"middle"});t.textContent=l.slice(0,5);svg.appendChild(t);}});
+  o.series.forEach(s=>{
+    let d="",pen=false;
+    s.values.forEach((v,i)=>{if(v===null||!isFinite(v)){pen=false;return;}d+=(pen?"L":"M")+x(i).toFixed(1)+","+y(v).toFixed(1);pen=true;});
+    svg.appendChild(mk("path",{d,fill:"none",stroke:s.color,"stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round","stroke-dasharray":s.dash||"none"}));
+    for(let i=n-1;i>=0;i--)if(s.values[i]!==null&&isFinite(s.values[i])){
+      svg.appendChild(mk("circle",{cx:x(i),cy:y(s.values[i]),r:4,fill:s.color,stroke:"var(--card)","stroke-width":2}));break;}
+  });
+  const cross=mk("line",{y1:m.t,y2:Hh-m.b,stroke:"var(--axis)","stroke-width":1,visibility:"hidden"});svg.appendChild(cross);
+  const tip=el("div",{cls:"tip"});
+  const ov=mk("rect",{x:m.l,y:m.t,width:W-m.l-m.r,height:Hh-m.t-m.b,fill:"transparent",tabindex:0});
+  const show=i=>{
+    i=Math.max(0,Math.min(n-1,i));cross.setAttribute("x1",x(i));cross.setAttribute("x2",x(i));cross.setAttribute("visibility","visible");
+    tip.replaceChildren(el("div",{cls:"d",text:o.labels[i]}));
+    o.series.map(s=>({s,v:s.values[i]})).filter(r=>r.v!==null&&isFinite(r.v)).sort((p,q)=>q.v-p.v).forEach(r=>{
+      const k=el("span",{cls:"k"});k.style.borderColor=r.s.color;if(r.s.dash)k.style.borderTopStyle="dashed";
+      tip.appendChild(el("div",{cls:"r"},[k,el("b",{text:o.tfmt(r.v)}),el("span",{text:r.s.name})]));});
+    tip.style.display="block";const tw=tip.offsetWidth;let l=x(i)+14;if(l+tw>W)l=x(i)-tw-14;tip.style.left=Math.max(0,l)+"px";tip.style.top="8px";};
+  const idx=e=>{const r=ov.getBoundingClientRect();return Math.round((e.clientX-r.left)/r.width*(n-1));};
+  ov.addEventListener("pointermove",e=>show(idx(e)));
+  ov.addEventListener("pointerleave",()=>{tip.style.display="none";cross.setAttribute("visibility","hidden");});
+  ov.addEventListener("focus",()=>show(n-1));
+  ov.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();show((+cross.getAttribute("data-i")||n-1)+(e.key==="ArrowRight"?1:-1));}});
+  svg.appendChild(ov);host.appendChild(svg);host.appendChild(tip);
+}
+
+function drawCharts(rows){
+  const daily=dashDaily().filter(r=>r[1]!==null);
+  lineChart($("cValue"),{title:"Portfolio value",labels:daily.map(r=>r[0]),
+    series:[{name:"Portfolio value",color:"var(--s1)",values:daily.map(r=>r[1])}],
+    yfmt:v=>"₹"+(v/1e5).toFixed(0)+"L",tfmt:v=>inr(v),ml:54});
+
+  // rebased NAVs from 17-Nov baseline
+  const hd=DATA.navHeaders||[], base=dmy("17-11-2026"), [bf,bt]=dashBounds();
+  const nv=(DATA.nav||[]).filter(r=>{const v=dmy(r[0]);return v>=Math.max(base,bf)&&v<=bt;});
+  const lg=$("lgRebase");lg.replaceChildren();
+  if(nv.length){
+    const cols=[]; hd.forEach((h,i)=>{if(i>=2&&nv[0][i]!=null)cols.push(i);});
+    const hid=i=>FUND_HIDE.has(keyOf(String(hd[i]))||String(hd[i])),fundCols=cols.filter(i=>!/MOSL/i.test(hd[i])&&!hid(i)), idxCols=cols.filter(i=>/MOSL/i.test(hd[i])&&!hid(i));
+    const S=[];
+    fundCols.forEach((ci,k)=>S.push({name:hd[ci].replace(/ ?SmallCap/i," Small Cap"),color:colorOfKey(keyOf(hd[ci])),values:nv.map(r=>r[ci]==null?null:r[ci]/nv[0][ci]*100)}));
+    idxCols.forEach((ci,k)=>S.push({name:hd[ci].replace(/MOSL /,"")+" (index)",color:"var(--ink2)",dash:k?"2 3":"7 4",values:nv.map(r=>r[ci]==null?null:r[ci]/nv[0][ci]*100)}));
+    lineChart($("cRebase"),{title:"Fund NAV rebased to 100",labels:nv.map(r=>r[0]),series:S,base:100,yfmt:v=>v.toFixed(1),tfmt:v=>v.toFixed(2),ml:44});
+    S.forEach(s=>{const sp=el("span",null,[el("i")]);sp.firstChild.style.borderColor=s.color;if(s.dash)sp.firstChild.style.borderTopStyle="dashed";sp.appendChild(document.createTextNode(s.name));lg.appendChild(sp);});
+  } else $("cRebase").textContent="No NAV history in this date range";
+
+  plChart(rows);
+  dailyBars(); drawTable(); heat();
+}
+
+function plChart(rows){
+  const host=$("cPL");host.replaceChildren();
+  const W=host.clientWidth||400,rh=34,Hh=rows.length*rh+8,lw=Math.min(120,W*.34),rw=70;
+  const svg=mk("svg",{viewBox:`0 0 ${W} ${Hh}`,width:W,height:Hh,role:"img","aria-label":"P&L by fund"});
+  const mx=Math.max(1,...rows.map(r=>Math.abs(r.c.pl))), neg=rows.some(r=>r.c.pl<0);
+  const aw=W-lw-rw, zx=lw+(neg?aw/2:0), sc=(neg?aw/2:aw)/mx;
+  rows.slice().sort((p,q)=>q.c.pl-p.c.pl).forEach(({h,c},i)=>{
+    const yy=4+i*rh, w=Math.max(1,Math.abs(c.pl)*sc), pos=c.pl>=0, bh=18;
+    const t=mk("text",{x:0,y:yy+bh/2+4});t.textContent=h.name.replace(/ (Small Cap )?Fund$/,"").replace(/ India/,"");{const kk=keyOf(h.name);if(kk){t.setAttribute("data-fk",kk);t.setAttribute("class","drill");}}svg.appendChild(t);
+    const x0=pos?zx:zx-w,r=Math.min(4,w/2);
+    const path=pos?`M${x0},${yy}H${x0+w-r}Q${x0+w},${yy} ${x0+w},${yy+r}V${yy+bh-r}Q${x0+w},${yy+bh} ${x0+w-r},${yy+bh}H${x0}Z`
+                   :`M${x0+w},${yy}H${x0+r}Q${x0},${yy} ${x0},${yy+r}V${yy+bh-r}Q${x0},${yy+bh} ${x0+r},${yy+bh}H${x0+w}Z`;
+    svg.appendChild(mk("path",{d:path,fill:pos?"var(--bar)":"var(--barneg)"}));
+    const v=mk("text",{x:pos?x0+w+6:x0-6,y:yy+bh/2+4,"text-anchor":pos?"start":"end",class:"val"});v.textContent=inrS(c.pl);svg.appendChild(v);
+  });
+  svg.appendChild(mk("line",{x1:zx,x2:zx,y1:0,y2:Hh,stroke:"var(--axis)"}));
+  host.appendChild(svg);
+}
+
+function series(){return dashDaily().filter(r=>r[3]!==null&&isFinite(r[3])).map(r=>({d:r[0],v:r[3],inr:r[2]}));}
+function dailyBars(){
+  const host=$("cDaily");host.replaceChildren();
+  const S=series(), W=host.clientWidth||600, Hh=210, m={l:44,r:8,t:10,b:28};
+  const svg=mk("svg",{viewBox:`0 0 ${W} ${Hh}`,width:W,height:Hh,role:"img","aria-label":"Daily portfolio change percent"});host.appendChild(svg);
+  if(!S.length){host.textContent="No daily history yet";return;}
+  const mx=Math.max(.005,...S.map(s=>Math.abs(s.v)))*1.15,y=v=>m.t+(Hh-m.t-m.b)*(1-(v+mx)/(2*mx)),zero=y(0);
+  [-mx,-mx/2,0,mx/2,mx].forEach(t=>{svg.appendChild(mk("line",{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),stroke:t===0?"var(--axis)":"var(--grid)"}));
+    const tx=mk("text",{x:m.l-6,y:y(t)+4,"text-anchor":"end"});tx.textContent=(t*100).toFixed(1)+"%";svg.appendChild(tx);});
+  const slot=(W-m.l-m.r)/S.length,bw=Math.min(24,slot*.6),tip=el("div",{cls:"tip"});host.appendChild(tip);
+  S.forEach((s,i)=>{
+    const cx=m.l+slot*(i+.5),top=Math.min(y(s.v),zero),h=Math.max(1,Math.abs(y(s.v)-zero)),r=Math.min(4,h/2),pos=s.v>=0,x0=cx-bw/2,x1=cx+bw/2;
+    const path=pos?`M${x0},${top+h}V${top+r}Q${x0},${top} ${x0+r},${top}H${x1-r}Q${x1},${top} ${x1},${top+r}V${top+h}Z`
+                  :`M${x0},${top}V${top+h-r}Q${x0},${top+h} ${x0+r},${top+h}H${x1-r}Q${x1},${top+h} ${x1},${top+h-r}V${top}Z`;
+    const g=mk("g",{class:"bar",tabindex:0,"data-day":s.d,"aria-label":s.d+": "+pct(s.v)});
+    g.appendChild(mk("rect",{x:cx-slot/2,y:m.t,width:slot,height:Hh-m.t-m.b,fill:"transparent"}));
+    g.appendChild(mk("path",{d:path,fill:pos?"var(--bar)":"var(--barneg)"}));
+    const show=()=>{tip.replaceChildren(el("div",{cls:"d",text:s.d+(s.inr!==null?" · "+inrS(s.inr):"")}),el("b",{text:pct(s.v),cls:clsP(s.v)}));
+      tip.style.display="block";const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,cx-tw/2))+"px";tip.style.top=Math.max(0,top-50)+"px";};
+    g.addEventListener("pointermove",show);g.addEventListener("focus",show);g.addEventListener("pointerleave",()=>tip.style.display="none");g.addEventListener("blur",()=>tip.style.display="none");
+    svg.appendChild(g);
+    if(S.length<=16||i%Math.ceil(S.length/10)===0){const t=mk("text",{x:cx,y:Hh-10,"text-anchor":"middle"});t.textContent=s.d.slice(0,5);svg.appendChild(t);}
+  });
+}
+function drawTable(){
+  const v=$("tableView");v.replaceChildren();const hd=DATA.dailyHeaders||[],tb=el("table");
+  tb.appendChild(el("tr",null,hd.map(h=>el("th",{text:h}))));
+  dashDaily().slice().reverse().forEach(r=>tb.appendChild(el("tr",null,r.map((x,i)=>{
+    if(i===0)return el("td",{text:x,cls:"drill","data-day":x});if(x===null)return el("td",{text:"–"});
+    return el("td",{text:i===1?inr(x):i===2?inrS(x):pct(x),cls:i===2?cls(x):i>2?clsP(x):""});}))));
+  v.appendChild(tb);
+}
+function heat(){
+  const host=$("heat");host.replaceChildren();const hd=DATA.dailyHeaders||[],rs=dashDaily().slice(DASH.range==="all"?-10:-40).reverse();$("heatT").textContent="DAILY % CHANGE BY FUND — "+(DASH.range==="all"?"LAST 10 DAYS":rs.length+" DAYS IN RANGE");
+  if(!rs.length){host.textContent="No daily history yet";return;}
+  const cols=[];hd.forEach((h,i)=>{if(i>=3&&!FUND_HIDE.has(keyOf(String(h))||"\0"))cols.push(i);});
+  const mx=Math.max(.01,...rs.flatMap(r=>cols.map(c=>Math.abs(r[c]||0))));
+  const tb=el("table",{cls:"heat"});
+  tb.appendChild(el("tr",null,[el("th",{text:"Date"})].concat(cols.map(c=>el("th",{text:hd[c].replace(/ ?%$/,"").replace("Portfolio Change","Portfolio")})))));
+  rs.forEach(r=>tb.appendChild(el("tr",null,[el("td",{text:r[0],cls:"drill","data-day":r[0]})].concat(cols.map(c=>{
+    const v=r[c];if(v===null||v===undefined)return el("td",{text:"–"});
+    const td=el("td",{text:pct(v)});const a=Math.min(.6,Math.abs(v)/mx*.6);
+    td.style.background=`rgba(${v>=0?"var(--hu)":"var(--hd)"},${a.toFixed(2)})`;return td;})))));
+  host.appendChild(tb);
+}
+
+/* ---------- All sheets tab: Google Sheet stays the back end, this is the front end ---------- */
+const nOf=x=>{if(x===null||x===undefined)return null;const t=String(x).replace(/[₹,\s]/g,"").replace("−","-");
+  if(!/^-?\d*\.?\d+%?$/.test(t))return null;const v=parseFloat(t);return t.endsWith("%")?v/100:v;};
+const isPct=x=>/%\s*$/.test(String(x));
+const fmtL=n=>{const a=Math.abs(n),s=n<0?"−":"";return a>=1e7?s+"₹"+(a/1e7).toFixed(2)+" Cr":a>=1e5?s+"₹"+(a/1e5).toFixed(2)+" L":s+"₹"+Math.round(a).toLocaleString("en-IN");};
+const rate=n=>(n*100).toFixed(2).replace(/\.?0+$/,"")+"%";
+const nice=m=>{const e=Math.pow(10,Math.floor(Math.log10(m))),f=m/e;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e;};
+const tr$=s=>String(s==null?"":s).trim();
+const short=(s,n)=>s.length>n?s.slice(0,n-1)+"…":s;
+const isIdx=n=>/mosl|index|midcap ?150|smallcap ?250|nifty/i.test(n);
+const sec=(title,node,extra)=>el("div",{cls:"card"},[el("h2",{text:title})].concat(extra||[],[node]));
+const kpiBox=(l,v,s,c)=>el("div",{cls:"kpi"},[el("div",{cls:"l",text:l}),el("div",{cls:"v",text:v}),el("div",{cls:"s "+(c||""),text:s||""})]);
+function findCell(R,t){t=t.toLowerCase();for(let r=0;r<R.length;r++)for(let c=0;c<R[r].length;c++)if(tr$(R[r][c]).toLowerCase()===t)return[r,c];return null;}
+
+function hbars(host,items,fmt){
+  host.replaceChildren();const W=host.clientWidth||500,rh=32,lw=Math.min(150,W*.38),rw=84,Hh=items.length*rh+6;
+  const svg=mk("svg",{viewBox:`0 0 ${W} ${Hh}`,width:W,height:Hh,role:"img","aria-label":"bar chart"});
+  const mx=Math.max(1,...items.map(i=>i.value)),aw=Math.max(20,W-lw-rw),cn=Math.max(8,Math.floor(lw/6.3));
+  items.forEach((it,i)=>{const yy=3+i*rh,w=Math.max(1,it.value/mx*aw),bh=18,r=Math.min(4,w/2);
+    const t=mk("text",{x:0,y:yy+bh/2+4});t.textContent=short(it.label,cn);const ti=mk("title",{});ti.textContent=it.label;t.appendChild(ti);svg.appendChild(t);
+    svg.appendChild(mk("path",{d:`M${lw},${yy}H${lw+w-r}Q${lw+w},${yy} ${lw+w},${yy+r}V${yy+bh-r}Q${lw+w},${yy+bh} ${lw+w-r},${yy+bh}H${lw}Z`,fill:it.color||"var(--bar)"}));
+    const v=mk("text",{x:lw+w+6,y:yy+bh/2+4,class:"val"});v.textContent=fmt(it.value);svg.appendChild(v);});
+  host.appendChild(svg);
+}
+function barList(items,fmt,max,onPick){
+  const mx=max||Math.max(1,...items.map(i=>i.value)),box=el("div");
+  items.forEach(it=>{const f=el("div",{cls:"fill"});f.style.width=Math.min(100,it.value/mx*100).toFixed(1)+"%";
+    const row=el("div",{cls:"bl"+(onPick?" pick":"")},[el("div",{cls:"top"},[el("span",{text:it.label}),el("b",{text:fmt(it.value)})]),el("div",{cls:"trk"},[f])].concat(it.note?[el("div",{cls:"note",text:it.note})]:[]));
+    if(onPick){row.tabIndex=0;row.setAttribute("role","button");row.addEventListener("click",()=>onPick(it));}
+    box.appendChild(row);});
+  return box;
+}
+function stackBars(host,cats,series,fmt,onPick){
+  host.replaceChildren();const W=host.clientWidth||560,Hh=230,m={l:52,r:8,t:10,b:26};
+  const tot=cats.map((_,i)=>series.reduce((a,s)=>a+(s.values[i]||0),0)),mx=nice(Math.max(1,...tot)*1.02),y=v=>m.t+(Hh-m.t-m.b)*(1-v/mx);
+  const svg=mk("svg",{viewBox:`0 0 ${W} ${Hh}`,width:W,height:Hh,role:"img","aria-label":"stacked bar chart"});
+  for(let t=0;t<=4;t++){const v=mx*t/4;svg.appendChild(mk("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:t?"var(--grid)":"var(--axis)"}));
+    const tx=mk("text",{x:m.l-6,y:y(v)+4,"text-anchor":"end"});tx.textContent=fmt(v);svg.appendChild(tx);}
+  const slot=(W-m.l-m.r)/cats.length,bw=Math.min(34,slot*.62),tip=el("div",{cls:"tip"}),step=Math.max(1,Math.ceil(46/slot));
+  cats.forEach((c,i)=>{const cx=m.l+slot*(i+.5);let acc=0;const g=mk("g",{class:"bar",tabindex:0,"aria-label":c+": "+fmt(tot[i])});
+    g.appendChild(mk("rect",{x:cx-slot/2,y:m.t,width:slot,height:Hh-m.t-m.b,fill:"transparent"}));
+    series.forEach((s,k)=>{const v=s.values[i]||0;if(v<=0)return;const y1=y(acc+v),y0=y(acc),h=Math.max(1,y0-y1-(acc>0?2:0));
+      g.appendChild(mk("rect",{x:cx-bw/2,y:y1,width:bw,height:h,rx:Math.min(3,bw/2),fill:s.color}));acc+=v;});
+    const show=()=>{tip.replaceChildren(el("div",{cls:"d",text:c}));series.forEach(s=>{const k=el("span",{cls:"k"});k.style.borderColor=s.color;
+        tip.appendChild(el("div",{cls:"r"},[k,el("b",{text:fmt(s.values[i]||0)}),el("span",{text:s.name})]));});
+      tip.style.display="block";const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,cx-tw/2))+"px";tip.style.top="4px";};
+    g.addEventListener("pointermove",show);g.addEventListener("focus",show);g.addEventListener("pointerleave",()=>tip.style.display="none");g.addEventListener("blur",()=>tip.style.display="none");
+    if(onPick){g.style.cursor="pointer";g.addEventListener("click",()=>onPick(i));g.addEventListener("keydown",e=>{if(e.key==="Enter")onPick(i);});}
+    svg.appendChild(g);if(i%step===0){const t=mk("text",{x:cx,y:Hh-8,"text-anchor":"middle"});t.textContent=c;svg.appendChild(t);}});
+  host.appendChild(svg);host.appendChild(tip);
+  if(series.length>1){const lg=el("div",{cls:"legend"});series.forEach(s=>{const sp=el("span",null,[el("i")]);sp.firstChild.style.borderColor=s.color;sp.firstChild.style.borderTopWidth="8px";sp.appendChild(document.createTextNode(s.name));lg.appendChild(sp);});host.appendChild(lg);}
+}
+
+/* ---- generic raw table (fallback + "Raw table" toggle) ---- */
+function rawTable(body,s){
+  body.replaceChildren();
+  let rows=(s.rows||[]).filter(r=>r.some(x=>x!==""));
+  const keep=[];for(let c=0;c<Math.max(0,...rows.map(r=>r.length));c++)if(rows.some(r=>(r[c]||"")!==""))keep.push(c);
+  rows=rows.map(r=>keep.map(c=>r[c]||""));
+  const nc=keep.length,isNum=x=>x!==""&&/^[-+−₹%\d,.\s()]+$/.test(x)&&/\d/.test(x),wide=nc<=2;
+  const q=el("input",{type:"search",placeholder:"Search this sheet…","aria-label":"Search"});q.className="srch";
+  const cnt=el("span",{cls:"note",text:rows.length+" rows"+(s.truncated?" (first 400 shown)":"")});
+  const wrap=el("div",{cls:"scroll"}),tb=el("table");
+  let hdrDone=false;const trs=[];
+  rows.forEach(r=>{const filled=r.filter(x=>x!=="").length,tr=el("tr");
+    if(filled===1&&r[0]!==""&&nc>2){const c=el("td",{text:r[0],colspan:nc,cls:"t"});c.style.maxWidth="none";c.style.whiteSpace="normal";tr.appendChild(c);}
+    else{const isH=!hdrDone&&filled>=2&&!wide;if(isH)hdrDone=true;
+      r.forEach(x=>{const c=el(isH?"th":"td",{text:x});if(!isNum(x)){c.className="t";if(wide)c.style.maxWidth="none";}
+        else if(!isH&&isPct(x)){c.className=(/^[-−]/.test(x)?"down":"up");}tr.appendChild(c);});}
+    tb.appendChild(tr);trs.push([tr,r.join(" ").toLowerCase(),filled]);});
+  q.addEventListener("input",()=>{const k=q.value.trim().toLowerCase();trs.forEach(([tr,txt,f],i)=>{tr.hidden=!!k&&i>0&&!txt.includes(k);});});
+  wrap.appendChild(tb);body.appendChild(el("div",{cls:"card"},[el("div",{cls:"top2"},[q,cnt]),el("div",{style:"height:8px"}),wrap]));
+}
+
+/* ---- Portfolio ---- */
+function shPortfolio(body,s,st){
+  const R=s.rows,hr=R.findIndex(r=>tr$(r[0]).replace(/\s+/g," ").toLowerCase()==="scheme code");if(hr<0)throw 0;
+  const H=R[hr].map(x=>tr$(x).replace(/\s+/g," ").toLowerCase()),ix=t=>H.findIndex(h=>h.includes(t));
+  const c={nm:ix("fund name"),ri:ix("rishi invested"),mi:ix("mou invested"),tv:ix("total value"),pl:ix("total p&l"),g:ix("total gain"),rv:ix("rishi current value"),mv:ix("mou current value"),rp:ix("rishi p&l"),mp:ix("mou p&l")};
+  const N=(r,i)=>i>=0?nOf(R[r][i]):null,hasOwner=c.rv>=0&&c.mv>=0&&c.ri>=0&&c.mi>=0;
+  const funds=[];for(let r=hr+1;r<R.length;r++){if(tr$(R[r][0]).toUpperCase()==="TOTAL")break;
+    const nm=tr$(R[r][c.nm]),val=N(r,c.tv);if(!nm||isExited(nm)||!(val>0))continue;
+    const ri=N(r,c.ri)||0,mi=N(r,c.mi)||0,rv=N(r,c.rv)||0,mv=N(r,c.mv)||0;
+    funds.push({nm,key:keyOf(nm)||nm,inv:{all:ri+mi,r:ri,m:mi},val:{all:val,r:rv,m:mv},pl:{all:N(r,c.pl)||0,r:N(r,c.rp)||(rv-ri),m:N(r,c.mp)||(mv-mi)}});}
+  if(!funds.length)throw 0;
+  st.owner=st.owner||"all";st.hide=st.hide||new Set();if(!hasOwner)st.owner="all";
+  const sv=lab=>{for(const r of R){if(tr$(r[0]).toLowerCase()===lab){for(let i=1;i<r.length;i++){const v=nOf(r[i]);if(v!==null)return v;}}}return null;};
+  const dchg=sv("today's change"),dpct=sv("today's change %"),note=tr$(R[1]&&R[1][0]);
+  const bar=el("div",{cls:"toolbar"}),dyn=el("div");
+  if(hasOwner){const tg=el("div",{cls:"toggle",role:"group","aria-label":"Owner"});[["all","Combined"],["r","Rishi"],["m","Mou"]].forEach(([v,l])=>{const b=el("button",{text:l,"aria-pressed":String(st.owner===v)});b.addEventListener("click",()=>{st.owner=v;paint();});tg.appendChild(b);});bar.appendChild(tg);}
+  const chipsHost=el("div");bar.appendChild(chipsHost);body.appendChild(bar);body.appendChild(dyn);
+  const paint=()=>{
+    body.querySelectorAll(".toggle button").forEach((b,i)=>b.setAttribute("aria-pressed",String(["all","r","m"][i]===st.owner)));
+    chipsHost.replaceChildren(chipBar(funds.map(f=>({id:f.key,label:f.nm.replace(/ (Small ?Cap )?Fund$/i,""),color:colorOfKey(keyOf(f.nm))})),st.hide,paint));
+    const o=st.owner,vis=funds.filter(f=>!st.hide.has(f.key)&&f.val[o]>0);dyn.replaceChildren();
+    if(!vis.length){dyn.appendChild(el("div",{cls:"note",text:"No holdings for this owner / filter."}));return;}
+    const T=vis.reduce((a,f)=>({inv:a.inv+f.inv[o],val:a.val+f.val[o]}),{inv:0,val:0});
+    const k=el("div",{cls:"kpis"},[kpiBox("Portfolio value",fmtL(T.val),"Invested "+fmtL(T.inv)+(vis.length<funds.length?" · "+vis.length+" of "+funds.length+" funds":"")),
+      kpiBox("Overall P&L",inrS(T.val-T.inv),pct(T.inv?(T.val-T.inv)/T.inv:0),cls(T.val-T.inv))]);
+    if(dchg!==null&&o==="all"&&vis.length===funds.length)k.appendChild(kpiBox("Today's change",inrS(dchg),dpct!==null?pct(dpct):"",cls(dchg)));
+    k.appendChild(kpiBox("Funds",String(vis.length),o==="all"?"active holdings":"held by "+(o==="r"?"Rishi":"Mou")));
+    dyn.appendChild(k);
+    if(note&&note.length>30)dyn.appendChild(el("div",{cls:"note",text:note,style:"margin:-4px 0 12px"}));
+    const h=el("div",{cls:"host"});dyn.appendChild(sec("ALLOCATION BY FUND (VALUE)",h));
+    hbars(h,vis.slice().sort((a,b)=>b.val[o]-a.val[o]).map(f=>({label:f.nm.replace(/ Fund$/,""),value:f.val[o],color:colorOfKey(keyOf(f.nm))})),fmtL);
+    const tb=el("table");tb.appendChild(el("tr",null,["Fund","Invested","Value","P&L","Return","Share"].map(x=>el("th",{text:x}))));
+    vis.slice().sort((a,b)=>b.val[o]-a.val[o]).forEach(f=>{const inv=f.inv[o],pl=f.pl[o],g=inv?pl/inv:0,fill=el("div",{cls:"fill"});fill.style.width=(f.val[o]/T.val*100).toFixed(1)+"%";
+      tb.appendChild(el("tr",null,[el("td",Object.assign({text:f.nm},fka(f.nm,"t"))),el("td",{text:fmtL(inv)}),el("td",{text:fmtL(f.val[o])}),el("td",{text:inrS(pl),cls:cls(pl)}),el("td",{text:pct(g),cls:clsP(g)}),
+        el("td",null,[el("div",{cls:"trk",style:"width:70px;display:inline-block;vertical-align:middle"},[fill]),document.createTextNode(" "+(f.val[o]/T.val*100).toFixed(1)+"%")])]));});
+    dyn.appendChild(sec("FUND TABLE — click a fund for detail, a heading to sort",el("div",{cls:"scroll"},[tb])));
+    const hi=R.findIndex(r=>tr$(r[0])==="Fund"&&/nav/i.test(tr$(r[1])));
+    if(hi>=0){const nt=el("table");nt.appendChild(el("tr",null,["Fund / index","NAV","Change"].map(x=>el("th",{text:x}))));let n=0;
+      for(let r=hi+1;r<R.length&&tr$(R[r][0])!=="";r++){const v=nOf(R[r][1]),p=nOf(R[r][2]),kk=keyOf(R[r][0]);if(v===null||!isPct(R[r][2])||isExited(R[r][0]))continue;
+        if(kk&&kk!=="M"&&kk!=="S"&&st.hide.has(kk))continue;n++;
+        nt.appendChild(el("tr",null,[el("td",Object.assign({text:tr$(R[r][0])},fka(R[r][0],""))),el("td",{text:v.toFixed(4)}),el("td",{text:pct(p),cls:clsP(p)})]));}
+      if(n)dyn.appendChild(sec("NAV SNAPSHOT",el("div",{cls:"scroll"},[nt])));}
+  };
+  paint();
+}
+
+/* ---- helpers: filter chips, dates ---- */
+const ymd=v=>{const p=String(v).split("-");return new Date(+p[0],+p[1]-1,+p[2]).getTime();};
+const toIso=d=>{const p=d.split("-");return p[2]+"-"+p[1]+"-"+p[0];};
+function chipBar(items,hide,onChange){
+  const box=el("div",{cls:"chips"});
+  items.forEach(it=>{const b=el("button",{cls:"chip","aria-pressed":String(!hide.has(it.id)),title:"Show / hide"},[el("i")]);b.firstChild.style.background=it.color;
+    b.appendChild(document.createTextNode(it.label));
+    b.addEventListener("click",()=>{if(hide.has(it.id))hide.delete(it.id);else if(items.length-hide.size>1)hide.add(it.id);onChange();});box.appendChild(b);});
+  return box;
+}
+
+/* ---- dated series (Daily_*, Last_*, NAV_History, Daily_Changes) ---- */
+function shSeries(body,s,st){
+  const hd=s.rows[0].map(tr$),all=s.rows.slice(1).filter(r=>/^\d\d-\d\d-\d{4}$/.test(tr$(r[0]))).sort((a,b)=>dmy(a[0])-dmy(b[0]));
+  if(all.length<2)throw 0;
+  const cols=[];for(let c=1;c<hd.length;c++){const vals=all.map(r=>r[c]).filter(x=>x!==""&&x!==undefined);if(!vals.length)continue;
+    if(vals.filter(x=>nOf(x)!==null).length<vals.length*.6)continue;
+    cols.push({i:c,name:hd[c].replace(/\s*%$/,"").replace(/ Small ?Cap/i,"").replace(/ ?₹$/,"").replace(/^Portfolio Change$/,"Portfolio").trim()||hd[c],pct:vals.some(isPct)});}
+  const P=cols.filter(c=>c.pct),V=cols.filter(c=>!c.pct);if(!cols.length)throw 0;
+  const pv=V.find(c=>/value/i.test(c.name)),navC=V.filter(c=>c!==pv&&!/change|₹/i.test(c.name)),pickable=P.concat(navC);
+  if(st.range===undefined)st.range=all.length>120?"90":"all";
+  st.hide=st.hide||new Set();st.thr=st.thr||0;st.from=st.from||"";st.to=st.to||"";
+  const lastTs=dmy(all[all.length-1][0]),colorOf=new Map();pickable.forEach((c,k)=>colorOf.set(c,isIdx(c.name)?"var(--ink2)":`var(${SER[k%SER.length]})`));
+  const paint=()=>{
+    body.replaceChildren();
+    let rows;if(st.range==="custom"&&(st.from||st.to)){const f=st.from?ymd(st.from):-Infinity,t=st.to?ymd(st.to):Infinity;rows=all.filter(r=>{const x=dmy(r[0]);return x>=f&&x<=t;});}
+    else rows=st.range==="all"?all:all.filter(r=>dmy(r[0])>lastTs-(+st.range)*86400000);
+    /* toolbar: range, custom dates, fund chips, big-move filter */
+    const bar=el("div",{cls:"toolbar"});
+    if(all.length>35){const tg=el("div",{cls:"toggle",role:"group","aria-label":"Range"});
+      [["30","30 days"],["90","90 days"],["180","6 months"],["365","1 year"],["all","All"]].forEach(([v,l])=>{const b=el("button",{text:l,"aria-pressed":String(st.range===v)});b.addEventListener("click",()=>{st.range=v;paint();});tg.appendChild(b);});bar.appendChild(tg);}
+    const fi=el("input",{type:"date",value:st.from,min:toIso(all[0][0]),max:toIso(all[all.length-1][0]),"aria-label":"From"}),ti=el("input",{type:"date",value:st.to,min:toIso(all[0][0]),max:toIso(all[all.length-1][0]),"aria-label":"To"});
+    const dchg=()=>{st.from=fi.value;st.to=ti.value;st.range=(st.from||st.to)?"custom":(all.length>120?"90":"all");paint();};
+    fi.addEventListener("change",dchg);ti.addEventListener("change",dchg);
+    bar.appendChild(el("label",null,[document.createTextNode("From "),fi]));bar.appendChild(el("label",null,[document.createTextNode("To "),ti]));
+    body.appendChild(bar);
+    const row2=el("div",{cls:"toolbar"});
+    if(pickable.length>1)row2.appendChild(chipBar(pickable.map(c=>({id:c.i,label:c.name,color:colorOf.get(c)})),st.hide,paint));
+    if(P.length){const sel=el("select",{"aria-label":"Big moves"});[[0,"All days"],[.005,"Any fund moved ≥ 0.5%"],[.01,"Any fund moved ≥ 1%"],[.02,"Any fund moved ≥ 2%"]].forEach(([v,l])=>{const o=el("option",{value:v,text:l});if(+st.thr===v)o.selected=true;sel.appendChild(o);});
+      sel.addEventListener("change",()=>{st.thr=+sel.value;paint();});row2.appendChild(sel);}
+    if(row2.childNodes.length)body.appendChild(row2);
+    if(rows.length<2){body.appendChild(el("div",{cls:"note",text:"Fewer than 2 trading days in that range — widen the dates."}));return;}
+    body.appendChild(el("div",{cls:"note",text:rows[0][0]+" → "+rows[rows.length-1][0]+" · "+rows.length+" trading days",style:"margin:0 0 10px"}));
+    const P2=P.filter(c=>!st.hide.has(c.i)),N2=navC.filter(c=>!st.hide.has(c.i));
+    if(pv){const h=el("div",{cls:"host"});body.appendChild(sec(pv.name.toUpperCase(),h));
+      lineChart(h,{title:pv.name,labels:rows.map(r=>r[0]),series:[{name:pv.name,color:"var(--s1)",values:rows.map(r=>nOf(r[pv.i]))}],yfmt:v=>"₹"+(v/1e5).toFixed(0)+"L",tfmt:v=>inr(v),ml:54});}
+    const legend=(h,S)=>{const lg=el("div",{cls:"legend"});S.forEach(x=>{const sp=el("span",null,[el("i")]);sp.firstChild.style.borderColor=x.color;if(x.dash)sp.firstChild.style.borderTopStyle="dashed";sp.appendChild(document.createTextNode(x.name));lg.appendChild(sp);});h.parentNode.appendChild(lg);};
+    if(N2.length){const h=el("div",{cls:"host"});body.appendChild(sec("NAV REBASED TO 100 AT START OF RANGE",h));
+      const S=N2.map(c=>{const f=rows.map(r=>nOf(r[c.i])).find(v=>v!==null&&v>0)||1,ix=isIdx(c.name);
+        return{name:c.name,color:colorOf.get(c),dash:ix?(/150/.test(c.name)?"7 4":"2 3"):null,values:rows.map(r=>{const v=nOf(r[c.i]);return v===null?null:v/f*100;})};});
+      lineChart(h,{title:"NAV rebased",labels:rows.map(r=>r[0]),series:S,base:100,yfmt:v=>v.toFixed(1),tfmt:v=>v.toFixed(2),ml:44});legend(h,S);}
+    if(P2.length){
+      const rr=rows.map(r=>{const v={};P.forEach(c=>{v[c.i]=nOf(r[c.i]);});return{d:r[0],v};});
+      const stats=P2.map(c=>{const xs=rr.map(r=>r.v[c.i]).filter(x=>x!==null),L=cumLv(rr,c.i);if(!xs.length)return null;
+        return{c,ret:L[L.length-1]/100-1,best:Math.max(...xs),worst:Math.min(...xs),up:xs.filter(x=>x>0).length/xs.length,L};}).filter(Boolean);
+      const mxr=Math.max(.001,...stats.map(x=>Math.abs(x.ret)));
+      const t=el("table");t.appendChild(el("tr",null,["Fund","Return","Best day","Worst day","Up days"].map(x=>el("th",{text:x}))));
+      stats.forEach(x=>{const rt=el("td",{text:pct(x.ret)});rt.style.background=heatBg(x.ret,mxr);
+        t.appendChild(el("tr",null,[el("td",Object.assign({text:x.c.name+(isIdx(x.c.name)?" *":"")},fka(x.c.name,""))),rt,el("td",{text:pct(x.best),cls:"up"}),el("td",{text:pct(x.worst),cls:"down"}),el("td",{text:(x.up*100).toFixed(0)+"%"})]));});
+      body.appendChild(sec("RETURN OVER THE RANGE",el("div",{cls:"scroll"},[t,el("div",{cls:"note",text:"Click a column heading to sort · click a fund name to drill down"})])));
+      const h=el("div",{cls:"host"});body.appendChild(sec("GROWTH OF 100",h));
+      const S=stats.map(x=>{const ix=isIdx(x.c.name);return{name:x.c.name,color:colorOf.get(x.c)||"var(--s1)",dash:ix?(/150/.test(x.c.name)?"7 4":"2 3"):null,values:x.L};});
+      lineChart(h,{title:"Growth of 100",labels:rr.map(r=>r.d),series:S,base:100,yfmt:v=>v.toFixed(0),tfmt:v=>v.toFixed(2),ml:44});legend(h,S);
+      const shown=rr.filter(r=>!st.thr||P2.some(c=>Math.abs(r.v[c.i]||0)>=st.thr));
+      const ht=el("table",{cls:"heat"});ht.appendChild(el("tr",null,[el("th",{text:"Date"})].concat(P2.map(c=>el("th",{text:c.name})))));
+      const hm=Math.max(.01,...rr.flatMap(r=>P2.map(c=>Math.abs(r.v[c.i]||0))));
+      shown.slice().reverse().forEach(r=>ht.appendChild(el("tr",null,[el("td",{text:r.d,cls:"drill","data-day":r.d})].concat(P2.map(c=>{const v=r.v[c.i];if(v===null)return el("td",{text:"–"});const td=el("td",{text:pct(v)});td.style.background=heatBg(v,hm);return td;})))));
+      body.appendChild(sec("DAY-BY-DAY % CHANGE · "+shown.length+" days",el("div",{cls:"scroll"},[ht,el("div",{cls:"note",text:"* = index fund · click a date for the full day, a heading to sort"})])));
+    }
+    if(!P.length&&V.length){const t=el("table");t.appendChild(el("tr",null,[el("th",{text:"Date"})].concat(V.map(c=>el("th",{text:c.name})))));
+      rows.slice(-20).reverse().forEach(r=>t.appendChild(el("tr",null,[el("td",{text:r[0],cls:"drill","data-day":r[0]})].concat(V.map(c=>{const n=nOf(r[c.i]);return el("td",{text:n===null?"–":/value/i.test(c.name)?inr(n):String(+n.toFixed(4))});})))));
+      body.appendChild(sec("LATEST 20 DAYS",el("div",{cls:"scroll"},[t])));}
+  };
+  paint();
+}
+
+/* ---- Fixed investments ---- */
+function shFixed(body,s,st){
+  const R=s.rows,H=R[0].map(x=>tr$(x).toLowerCase()),ix=t=>H.findIndex(h=>h.includes(t));
+  const c={type:ix("type"),name:ix("name"),prov:ix("provider"),acc:ix("acc"),amt:ix("amount"),int:ix("interest")};if(c.amt<0||c.type<0)throw 0;
+  const noteC=R[0].length-1,items=[];let total=null;
+  R.slice(1).forEach(r=>{if(tr$(r[c.acc]).toLowerCase()==="total"){total=nOf(r[c.amt]);return;}
+    const a=nOf(r[c.amt]);if(a===null||a<=0)return;items.push({type:tr$(r[c.type])||"—",name:tr$(r[c.name]),prov:tr$(r[c.prov])||"Other",acc:tr$(r[c.acc]),amt:a,rate:c.int>=0?nOf(r[c.int]):null,note:noteC>c.int?tr$(r[noteC]):""});});
+  if(!items.length)throw 0;const sum=items.reduce((a,i)=>a+i.amt,0),T=total||sum;
+  st.hide=st.hide||new Set();st.sort=st.sort||"amt";st.q=st.q||"";
+  const yr=items.reduce((a,i)=>a+(i.rate?i.amt*i.rate:0),0),earning=items.filter(i=>i.rate).reduce((a,i)=>a+i.amt,0);
+  body.appendChild(el("div",{cls:"kpis"},[kpiBox("Total fixed & savings",fmtL(T),items.length+" items"),
+    kpiBox("Est. yearly interest",fmtL(yr),"on the "+fmtL(earning)+" with a stated rate"),
+    kpiBox("Blended rate",earning?rate(yr/earning):"–","across rate-bearing items")]));
+  const pick=i=>openDrawer(i.type,[i.name,i.prov].filter(Boolean).join(" · "),b=>{
+    const k=el("div",{cls:"kpis"},[kpiBox("Amount",fmtL(i.amt),inr(i.amt)),kpiBox("Share of total",(i.amt/T*100).toFixed(1)+"%","rank #"+(items.slice().sort((a,b)=>b.amt-a.amt).indexOf(i)+1)+" of "+items.length)]);
+    if(i.rate){k.appendChild(kpiBox("Rate",rate(i.rate),"stated"));k.appendChild(kpiBox("Interest / year",fmtL(i.amt*i.rate),"≈ "+inr(i.amt*i.rate/12)+" a month"));
+      k.appendChild(kpiBox("Doubles in",(72/(i.rate*100)).toFixed(1)+" yrs","rule of 72, simple estimate"));}
+    b.appendChild(k);if(i.acc)b.appendChild(el("div",{cls:"note",text:"Account •••• "+i.acc.slice(-4)}));
+    if(i.note)b.appendChild(sec("NOTE",el("div",{text:i.note})));
+    const same=items.filter(x=>x.prov===i.prov);if(same.length>1)b.appendChild(sec("OTHER ITEMS WITH "+i.prov.toUpperCase(),barList(same.map(x=>({label:x.type,value:x.amt})),fmtL,Math.max(...same.map(x=>x.amt)))));});
+  const provs=[...new Set(items.map(i=>i.prov))],bar=el("div",{cls:"toolbar"}),dyn=el("div");
+  const q=el("input",{type:"search",placeholder:"Filter items…","aria-label":"Filter",value:st.q});q.className="srch";
+  const sel=el("select",{"aria-label":"Sort"});[["amt","Largest amount"],["rate","Highest rate"],["name","Name A–Z"]].forEach(([v,l])=>{const o=el("option",{value:v,text:l});if(st.sort===v)o.selected=true;sel.appendChild(o);});
+  sel.addEventListener("change",()=>{st.sort=sel.value;paint();});q.addEventListener("input",()=>{st.q=q.value;paint();});
+  const chipsHost=el("div");bar.appendChild(q);bar.appendChild(el("label",null,[document.createTextNode("Sort "),sel]));
+  if(provs.length>1)bar.appendChild(chipsHost);body.appendChild(bar);body.appendChild(dyn);
+  const paint=()=>{
+    if(provs.length>1)chipsHost.replaceChildren(chipBar(provs.map((p,k)=>({id:p,label:p+" ("+items.filter(i=>i.prov===p).length+")",color:`var(${SER[k%SER.length]})`})),st.hide,paint));
+    const ql=st.q.toLowerCase(),list=items.filter(i=>!st.hide.has(i.prov)&&(!ql||[i.type,i.name,i.prov,i.note].join(" ").toLowerCase().includes(ql))).sort((a,b)=>st.sort==="rate"?(b.rate||0)-(a.rate||0):st.sort==="name"?a.type.localeCompare(b.type):b.amt-a.amt);
+    dyn.replaceChildren();if(!list.length){dyn.appendChild(el("div",{cls:"note",text:"No items match."}));return;}
+    const sub=list.reduce((a,i)=>a+i.amt,0),h=el("div",{cls:"host"});dyn.appendChild(sec("WHERE THE MONEY SITS · "+fmtL(sub),h));
+    hbars(h,list.map((i,k)=>({label:i.type,value:i.amt,color:`var(${SER[k%SER.length]})`})),fmtL);
+    const box=el("div");
+    list.forEach(i=>{const g=(l,v)=>el("div",null,[el("span",{text:l}),el("b",{text:v})]);
+      const grid=el("div",{cls:"grid"},[g("Share",(i.amt/T*100).toFixed(1)+"%")]);
+      if(i.rate)grid.appendChild(g("Rate",rate(i.rate)));if(i.rate)grid.appendChild(g("Interest / yr",fmtL(i.amt*i.rate)));
+      if(i.acc)grid.appendChild(g("Account","•••• "+i.acc.slice(-4)));
+      const kids=[el("div",{cls:"top"},[el("div",null,[el("div",{cls:"nm",text:i.type}),el("div",{cls:"cat",text:[i.name,i.prov].filter(Boolean).join(" · ")})]),el("div",{cls:"nv2",text:fmtL(i.amt)})]),grid];
+      if(i.note)kids.push(el("div",{cls:"note",text:"📝 "+i.note}));
+      const card=el("div",{cls:"fund pick",tabindex:0,role:"button","aria-label":"Details: "+i.type},kids);card.addEventListener("click",()=>pick(i));box.appendChild(card);});
+    dyn.appendChild(sec("DETAILS — click an item for more",box));
+  };
+  paint();
+}
+
+/* ---- Home loan (Urbana) ---- */
+function shUrbana(body,s,st){
+  const R=s.rows,fy=findCell(R,"FY"),fp=findCell(R,"Financial Year");if(!fy)throw 0;
+  const left=[];R.forEach(r=>{const lab=tr$(r[0]),v=nOf(r[1]);if(lab&&v!==null&&v>0)left.push({label:lab,value:v,reg:nOf(r[2])});});
+  const emi=[];let eT=null;for(let r=fy[0]+1;r<R.length&&tr$(R[r][fy[1]]);r++){const o={fy:tr$(R[r][fy[1]]),emi:nOf(R[r][fy[1]+1])||0,p:nOf(R[r][fy[1]+2])||0,i:nOf(R[r][fy[1]+3])||0};if(o.fy.toUpperCase()==="TOTAL")eT=o;else emi.push(o);}
+  const pp=[];let pT=null;if(fp)for(let r=fp[0]+1;r<R.length&&tr$(R[r][fp[1]]);r++){const o={fy:tr$(R[r][fp[1]]).replace("FY",""),a:nOf(R[r][fp[1]+1])||0};if(o.fy.toUpperCase()==="TOTAL")pT=o;else pp.push(o);}
+  if(!emi.length)throw 0;
+  const sum=a=>a.reduce((x,y)=>({emi:x.emi+y.emi,p:x.p+y.p,i:x.i+y.i}),{emi:0,p:0,i:0});
+  eT=eT||sum(emi);pT=pT||{a:pp.reduce((a,x)=>a+x.a,0)};
+  const yy=f=>f.replace("FY","");const ppFor=f=>pp.find(x=>x.fy.slice(2,4)===yy(f));
+  const year=i=>{const y=emi[i],part=ppFor(y.fy),cum=sum(emi.slice(0,i+1));
+    const cumPP=pp.filter(x=>+x.fy.slice(2,4)<=+yy(y.fy)).reduce((a,x)=>a+x.a,0);
+    openDrawer("Financial year "+y.fy,"Home loan · Urbana",b=>{
+      b.appendChild(el("div",{cls:"kpis"},[kpiBox("EMI paid",fmtL(y.emi),""),kpiBox("Principal",fmtL(y.p),y.emi?(y.p/y.emi*100).toFixed(0)+"% of EMI":""),
+        kpiBox("Interest",fmtL(y.i),y.emi?(y.i/y.emi*100).toFixed(0)+"% of EMI":""),kpiBox("Part-payment",part?fmtL(part.a):"–",part?"in "+part.fy:"none this year")]));
+      const t=el("table");t.appendChild(el("tr",null,[el("th",{text:"Up to "+y.fy}),el("th",{text:"Amount"})]));
+      [["EMI paid so far",cum.emi],["Principal via EMI",cum.p],["Interest paid",cum.i],["Principal part-payments",cumPP]].forEach(([l,v])=>t.appendChild(el("tr",null,[el("td",{text:l}),el("td",{text:fmtL(v)})])));
+      b.appendChild(sec("CUMULATIVE TILL THIS YEAR",el("div",{cls:"scroll"},[t])));
+      const nav=el("div",{cls:"toolbar"});[["‹ Previous year",i-1],["Next year ›",i+1]].forEach(([l,j])=>{const bt=el("button",{cls:"lnk",text:l});if(emi[j])bt.addEventListener("click",()=>year(j));else bt.disabled=true;nav.appendChild(bt);});b.appendChild(nav);});};
+  st.from=st.from==null?0:st.from;st.to=st.to==null?emi.length-1:st.to;
+  const bar=el("div",{cls:"toolbar"}),mkSel=(lab,key)=>{const sel=el("select",{"aria-label":lab});emi.forEach((x,i)=>{const o=el("option",{value:i,text:x.fy});if(st[key]===i)o.selected=true;sel.appendChild(o);});
+    sel.addEventListener("change",()=>{st[key]=+sel.value;if(st.from>st.to){if(key==="from")st.to=st.from;else st.from=st.to;}paint();});return el("label",null,[document.createTextNode(lab+" "),sel]);};
+  const fromL=mkSel("From year","from"),toL=mkSel("To year","to"),reset=el("button",{cls:"lnk",text:"Reset"});
+  reset.addEventListener("click",()=>{st.from=0;st.to=emi.length-1;paint();});
+  bar.appendChild(fromL);bar.appendChild(toL);bar.appendChild(reset);body.appendChild(bar);
+  const dyn=el("div");body.appendChild(dyn);
+  const fmtA=v=>v>=1e5?"₹"+(v/1e5).toFixed(v<1e6?1:0)+"L":v>0?"₹"+Math.round(v/1e3)+"k":"0";
+  const paint=()=>{
+    fromL.querySelector("select").value=st.from;toL.querySelector("select").value=st.to;
+    dyn.replaceChildren();const full=st.from===0&&st.to===emi.length-1,vis=emi.slice(st.from,st.to+1),vT=full?eT:sum(vis);
+    const years=new Set(vis.map(x=>yy(x.fy))),vpp=pp.filter(x=>years.has(x.fy.slice(2,4))),vppT=full?pT.a:vpp.reduce((a,x)=>a+x.a,0);
+    const k=el("div",{cls:"kpis"});
+    if(left[0])k.appendChild(kpiBox("Property value",fmtL(left[0].value),left[0].reg?"+ "+fmtL(left[0].reg)+" registration":""));
+    k.appendChild(kpiBox("EMI paid",fmtL(vT.emi),fmtL(vT.p)+" principal"+(full?"":" · "+vis[0].fy+"–"+vis[vis.length-1].fy)));
+    k.appendChild(kpiBox("Interest paid",fmtL(vT.i),vT.emi?((vT.i/vT.emi)*100).toFixed(0)+"% of EMI paid":""));
+    k.appendChild(kpiBox("Part-payments",fmtL(vppT),vpp.filter(x=>x.a>0).length+" payments"));
+    dyn.appendChild(k);
+    const h=el("div",{cls:"host"});dyn.appendChild(sec("EMI PAID EACH FINANCIAL YEAR — PRINCIPAL vs INTEREST (click a bar for that year)",h));
+    stackBars(h,vis.map(x=>x.fy),[{name:"Principal",color:"var(--s1)",values:vis.map(x=>x.p)},{name:"Interest",color:"var(--s2)",values:vis.map(x=>x.i)}],fmtA,j=>year(st.from+j));
+    if(vpp.some(x=>x.a>0)){const h2=el("div",{cls:"host"});dyn.appendChild(sec("PRINCIPAL PART-PAYMENTS (click a bar)",h2));
+      stackBars(h2,vpp.map(x=>x.fy.replace(/^20/,"")),[{name:"Part-payment",color:"var(--s3)",values:vpp.map(x=>x.a)}],fmtA,j=>{const i=emi.findIndex(x=>yy(x.fy)===vpp[j].fy.slice(2,4));if(i>=0)year(i);});}
+    if(left.length)dyn.appendChild(sec("PROPERTY & FUNDING",barList(left.map(x=>({label:short(x.label,70),value:x.value})),fmtL,left[0].value)));
+    const t=el("table");t.appendChild(el("tr",null,["Year","EMI paid","Principal","Interest","Interest %"].map(x=>el("th",{text:x}))));
+    vis.forEach(x=>{const td=el("td",{text:x.fy,cls:"drill",tabindex:0});td.addEventListener("click",()=>year(emi.indexOf(x)));
+      t.appendChild(el("tr",null,[td,el("td",{text:fmtL(x.emi)}),el("td",{text:fmtL(x.p)}),el("td",{text:fmtL(x.i)}),el("td",{text:x.emi?(x.i/x.emi*100).toFixed(0)+"%":"–"})]));});
+    t.appendChild(el("tr",null,[el("td",{text:"TOTAL"}),el("td",{text:fmtL(vT.emi)}),el("td",{text:fmtL(vT.p)}),el("td",{text:fmtL(vT.i)}),el("td",{text:vT.emi?(vT.i/vT.emi*100).toFixed(0)+"%":"–"})]));
+    dyn.appendChild(sec("EMI TABLE — click a year to drill down, a heading to sort",el("div",{cls:"scroll"},[t])));
+  };
+  paint();
+}
+
+/* ---- Budget & expenses ---- */
+function shExpense(body,s,st){
+  const R=s.rows,get=(r,c)=>tr$((R[r]||[])[c]),mo=findCell(R,"Monthly Expense"),an=findCell(R,"Annual Expense");if(!mo||!an)throw 0;
+  const run=(r0,c)=>{const it=[];let r=r0+1;for(;r<R.length&&get(r,c);r++){const v=nOf(get(r,c+1));if(v!==null)it.push({label:get(r,c),value:v});}return{it,end:r};};
+  const m=run(mo[0],mo[1]),a=run(an[0],an[1]);
+  let mTot=null;for(let r=m.end;r<m.end+3;r++){const v=nOf(get(r,mo[1]+1));if(v!==null){mTot=v;break;}}
+  let aTot=null,aMon=null;for(let r=a.end;r<a.end+3;r++){const v=nOf(get(r,an[1]+1));if(v!==null){aTot=v;aMon=nOf(get(r,an[1]+2));break;}}
+  mTot=mTot??m.it.reduce((x,y)=>x+y.value,0);aTot=aTot??a.it.reduce((x,y)=>x+y.value,0);aMon=aMon??aTot/12;
+  const mm=findCell(R,"MonthLy"),burn=mm?nOf(get(mm[0]+1,mm[1])):null,monthly=burn??mTot+aMon;
+  let pc=-1;for(let c=an[1]+3;c<(R[0]||[]).length&&pc<0;c++)for(let r=0;r<R.length;r++)if(get(r,c)&&nOf(get(r,c+1))!==null){pc=c;break;}
+  const plan=[];let pTot=null;if(pc>=0){let started=false;for(let r=0;r<R.length;r++){const lab=get(r,pc),v=nOf(get(r,pc+1));
+    if(lab&&v!==null){started=true;plan.push({label:lab,value:v,note:get(r,pc+2)});}else if(started){if(!lab&&v!==null)pTot=v;break;}}}
+  const fdc=findCell(R,"FD"),fd=fdc?{p:nOf(get(fdc[0],fdc[1]+1)),rate:nOf(get(fdc[0],fdc[1]+2)),yr:nOf(get(fdc[0],fdc[1]+3)),mo:nOf(get(fdc[0],fdc[1]+4))}:null;
+  const lo=findCell(R,"Loan"),loans=[];if(lo)for(let r=lo[0]+1;r<R.length&&get(r,lo[1]);r++){const v=nOf(get(r,lo[1]+1));if(v!==null)loans.push({label:get(r,lo[1]),value:v});}
+  const k=el("div",{cls:"kpis"},[kpiBox("Total monthly spend",inr(monthly),"fixed + yearly costs spread over 12 months"),
+    kpiBox("Fixed monthly",inr(mTot),m.it.length+" regular items"),kpiBox("Yearly costs",inr(aTot),"≈ "+inr(aMon)+" a month")]);
+  if(fd&&fd.mo)k.appendChild(kpiBox("FD interest / month",inr(fd.mo),(monthly?Math.round(fd.mo/monthly*100):0)+"% of monthly spend · "+fmtL(fd.p||0)+(fd.rate?" @ "+rate(fd.rate):"")));
+  body.appendChild(k);
+  /* drill-down for an item */
+  const pick=(grp,kind,list)=>it=>openDrawer(it.label,grp,b=>{
+    const tot=list.reduce((x,y)=>x+y.value,0),sorted=list.slice().sort((x,y)=>y.value-x.value),rank=sorted.findIndex(x=>x.label===it.label)+1,me=kind==="m"?it.value:kind==="a"?it.value/12:null;
+    const kp=el("div",{cls:"kpis"},[kpiBox("Amount",inr(it.value),kind==="m"?"per month":kind==="a"?"per year":""),kpiBox("Share of "+grp.toLowerCase(),tot?(it.value/tot*100).toFixed(1)+"%":"–","rank #"+rank+" of "+list.length)]);
+    if(me!==null){kp.appendChild(kpiBox("Per month",inr(me),monthly?(me/monthly*100).toFixed(1)+"% of total monthly spend":""));kp.appendChild(kpiBox("Per year",inr(me*12),""));}
+    b.appendChild(kp);const nt=(list.find(x=>x.label===it.label)||{}).note;if(nt)b.appendChild(sec("NOTE",el("div",{text:nt})));
+    b.appendChild(sec("EVERYTHING IN "+grp.toUpperCase(),barList(sorted.map(x=>({label:x.label,value:x.value})),inr,sorted[0].value)));});
+  st.q=st.q||"";st.sort=st.sort||"val";
+  const bar=el("div",{cls:"toolbar"}),q=el("input",{type:"search",placeholder:"Filter items…","aria-label":"Filter",value:st.q});q.className="srch";
+  const sel=el("select",{"aria-label":"Sort"});[["val","Largest first"],["name","Name A–Z"],["sheet","Sheet order"]].forEach(([v,l])=>{const o=el("option",{value:v,text:l});if(st.sort===v)o.selected=true;sel.appendChild(o);});
+  bar.appendChild(q);bar.appendChild(el("label",null,[document.createTextNode("Sort "),sel]));body.appendChild(bar);
+  const dyn=el("div");body.appendChild(dyn);
+  const prep=arr=>{const f=arr.filter(x=>!st.q||(x.label+" "+(x.note||"")).toLowerCase().includes(st.q.toLowerCase()));
+    return st.sort==="val"?f.sort((x,y)=>y.value-x.value):st.sort==="name"?f.sort((x,y)=>x.label.localeCompare(y.label)):f;};
+  const paint=()=>{dyn.replaceChildren();
+    const mi=prep(m.it.slice()),ai=prep(a.it.slice()),pi=prep(plan.slice()),li=prep(loans.slice()),none=()=>el("div",{cls:"note",text:"No items match."});
+    const cols=el("div",{cls:"cols"});
+    cols.appendChild(sec("MONTHLY EXPENSES · "+inr(mi.reduce((x,y)=>x+y.value,0)),mi.length?barList(mi,inr,0,pick("Monthly expenses","m",m.it)):none()));
+    cols.appendChild(sec("YEARLY EXPENSES · "+inr(ai.reduce((x,y)=>x+y.value,0)),ai.length?barList(ai,inr,0,pick("Yearly expenses","a",a.it)):none()));
+    dyn.appendChild(cols);
+    if(pi.length)dyn.appendChild(sec("PLANNED NEEDS"+(pTot&&!st.q?" — "+fmtL(pTot):" · "+fmtL(pi.reduce((x,y)=>x+y.value,0))),barList(pi.map(p=>({label:p.label,value:p.value,note:p.note})),inr,0,pick("Planned needs","p",plan))));
+    if(li.length)dyn.appendChild(sec("LOANS",barList(li,inr,0,pick("Loans","l",loans))));
+    if(!mi.length&&!ai.length&&!pi.length&&!li.length)dyn.appendChild(none());};
+  q.addEventListener("input",()=>{st.q=q.value;paint();});sel.addEventListener("change",()=>{st.sort=sel.value;paint();});
+  paint();
+}
+
+/* ---- text notes ---- */
+function shNotes(body,s,st){
+  const notes=s.rows.map(r=>tr$(r[0])).filter(Boolean);if(!notes.length)throw 0;
+  st.q=st.q||"";st.rev=!!st.rev;
+  const items=notes.map((t,i)=>{const m=t.match(/^\s*(\d+)[.)]\s*([\s\S]*)$/);return{n:m?m[1]:String(i+1),txt:m?m[2]:t};});
+  const bar=el("div",{cls:"toolbar"}),q=el("input",{type:"search",placeholder:"Search notes…","aria-label":"Search notes",value:st.q}),cnt=el("span",{cls:"note",style:"margin:0"});q.className="srch";
+  const rv=el("button",{cls:"lnk",text:st.rev?"Oldest first":"Newest first"});
+  bar.appendChild(q);bar.appendChild(rv);bar.appendChild(cnt);body.appendChild(bar);
+  const box=el("div",{cls:"notes"});body.appendChild(box);
+  const paint=()=>{box.replaceChildren();const ql=st.q.toLowerCase();let l=items.filter(x=>!ql||x.txt.toLowerCase().includes(ql));if(st.rev)l=l.slice().reverse();
+    cnt.textContent=l.length+" of "+items.length+" notes";rv.textContent=st.rev?"Show oldest first":"Show newest first";
+    if(!l.length){box.appendChild(el("div",{cls:"note",text:"No notes match."}));return;}
+    l.forEach(x=>{const t=el("div",{cls:"nt2"});if(ql){const lo=x.txt.toLowerCase();let p=0,j;while((j=lo.indexOf(ql,p))>=0){t.appendChild(document.createTextNode(x.txt.slice(p,j)));const m=el("mark",{text:x.txt.slice(j,j+ql.length)});t.appendChild(m);p=j+ql.length;}t.appendChild(document.createTextNode(x.txt.slice(p)));}else t.textContent=x.txt;
+      box.appendChild(el("div",{cls:"nc"},[el("div",{cls:"nb",text:x.n}),t]));});};
+  q.addEventListener("input",()=>{st.q=q.value;paint();});rv.addEventListener("click",()=>{st.rev=!st.rev;paint();});paint();
+}
+
+/* ---- registry: which sheet gets which view ---- */
+const SH_META=[
+  {re:/^portfolio$/i,label:"Portfolio summary",icon:"📊",group:"Portfolio",blurb:"Funds, value, P&L and allocation",fn:shPortfolio},
+  {re:/^daily_90d$/i,label:"Daily returns · 90 days",icon:"🔥",group:"Market & returns",blurb:"Heat-map of every fund, last 90 days",fn:shSeries},
+  {re:/^daily_since_mar15$/i,label:"Daily returns · since 15 Mar",icon:"🔥",group:"Market & returns",blurb:"Full history since March",fn:shSeries},
+  {re:/^last_3m$/i,label:"Last 3 months",icon:"📆",group:"Market & returns",blurb:"Returns and growth, 3 months",fn:shSeries},
+  {re:/^last_6m$/i,label:"Last 6 months",icon:"📆",group:"Market & returns",blurb:"Returns and growth, 6 months",fn:shSeries},
+  {re:/^last_1y$/i,label:"Last 1 year",icon:"📆",group:"Market & returns",blurb:"Returns and growth, 1 year",fn:shSeries},
+  {re:/^nav_history$/i,label:"NAV history",icon:"📈",group:"Market & returns",blurb:"Portfolio value and fund NAVs by day",fn:shSeries},
+  {re:/^daily_changes$/i,label:"Daily changes",icon:"📅",group:"Market & returns",blurb:"Portfolio value and daily move",fn:shSeries},
+  {re:/fixed/i,label:"Fixed income & savings",icon:"🏦",group:"Personal finance",blurb:"EPF, PPF, NSC, gratuity and more",fn:shFixed},
+  {re:/urbana|home ?loan/i,label:"Home loan · Urbana",icon:"🏠",group:"Personal finance",blurb:"EMI, interest and part-payments",fn:shUrbana},
+  {re:/expense|budget/i,label:"Budget & expenses",icon:"🧾",group:"Personal finance",blurb:"Monthly, yearly and planned costs",fn:shExpense},
+  {re:/talk with self|notes?$/i,label:"Notes to self",icon:"📝",group:"Notes",blurb:"Reminders about mindset and risk",fn:shNotes}];
+function metaFor(s){
+  const m=SH_META.find(x=>x.re.test(s.name));if(m)return m;
+  const rows=s.rows||[],oneCol=Math.max(0,...rows.map(r=>r.length))<=1;
+  if(oneCol)return{label:s.name,icon:"📝",group:"Notes",blurb:"Notes",fn:shNotes};
+  if(rows.length>3&&/^\d\d-\d\d-\d{4}$/.test(tr$(rows[1]&&rows[1][0])))return{label:s.name.replace(/_/g," "),icon:"📈",group:"Market & returns",blurb:"Dated series",fn:shSeries};
+  return{label:s.name.replace(/_/g," "),icon:"📄",group:"Other",blurb:"Table view",fn:null};
+}
+let SH_CUR=null,SH_MODE="dash",SH_ST={};
+function drawSheetsHome(){
+  $("shDetail").hidden=true;const home=$("shHome");home.hidden=false;home.replaceChildren();
+  const groups=["Portfolio","Market & returns","Personal finance","Notes","Other"],by={};
+  SHEETS.forEach((s,i)=>{const m=metaFor(s);(by[m.group]=by[m.group]||[]).push({s,i,m});});
+  $("shNote").textContent=SHEETS.length+" sheets · live from Google Sheets";
+  groups.forEach(g=>{if(!by[g])return;
+    const grid=el("div",{cls:"tiles"});
+    by[g].forEach(({s,i,m})=>{const b=el("button",{cls:"tile"},[el("div",{cls:"ti",text:m.icon}),el("div",null,[el("div",{cls:"tn",text:m.label}),el("div",{cls:"tb",text:m.blurb})])]);
+      b.addEventListener("click",()=>{SH_CUR=i;SH_MODE="dash";drawSheetDetail();scrollTo(0,0);});grid.appendChild(b);});
+    home.appendChild(el("h2",{text:g.toUpperCase(),style:"margin:14px 0 8px"}));home.appendChild(grid);});
+}
+function drawSheetDetail(){
+  const s=SHEETS[SH_CUR],m=metaFor(s);$("shHome").hidden=true;$("shDetail").hidden=false;
+  $("shTitle").textContent=m.icon+"  "+m.label;$("shSub").textContent=m.blurb+" · sheet “"+s.name+"”";
+  document.querySelectorAll("#shMode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===SH_MODE));
+  const body=$("shBody");body.replaceChildren();
+  if(SH_MODE==="raw"||!m.fn){rawTable(body,s);return;}
+  try{m.fn(body,s,SH_ST[s.name]||(SH_ST[s.name]={}));}
+  catch(e){body.replaceChildren();body.appendChild(el("div",{cls:"note",text:"This sheet's layout wasn't recognised, so here is the table:"}));const h=el("div");body.appendChild(h);rawTable(h,s);}
+}
+async function loadSheets(){
+  if(SHEETS){SH_CUR==null?drawSheetsHome():drawSheetDetail();return;}
+  $("shNote").textContent="Loading…";
+  try{const j=await fetchJson("sheets");if(!j.ok)throw new Error(j.error);SHEETS=cleanSheets(j.sheets);SH_CUR=null;drawSheetsHome();
+  }catch(e){$("shNote").textContent="Error: "+e.message+(String(e.message).includes("unauthorized")?"":" (redeploy the script as a new version?)");}
+}
+
+
+/* ---------- Performance tab ---------- */
+let RANGE="90";
+const KEYS=[["T",/trust/i,"TRUSTMF Small Cap"],["H",/helios/i,"Helios Small Cap"],["I",/invesco/i,"Invesco Small Cap"],["C",/carnelian/i,"Carnelian Small Cap"],["O",/\biti\b/i,"ITI Small Cap"],["M",/150/,"Midcap 150 (index)"],["S",/250/,"Smallcap 250 (index)"]];
+const keyOf=n=>{for(const k of KEYS)if(k[1].test(n))return k[0];return null;};
+const pp=x=>{x=String(x).replace("%","").trim();return x===""||!isFinite(+x)?null:+x/100;};
+function perfData(){
+  const out={};
+  /* longest history first; later tabs only fill days/funds still missing */
+  ["Last_1Y","Daily_Since_Mar15","Last_6M","Last_3M","Daily_90D"].forEach(nm=>{
+    const sh=(SHEETS||[]).find(s=>s.name===nm);if(!sh)return;
+    const hd=sh.rows[0].map(keyOf);
+    sh.rows.slice(1).forEach(r=>{if(!/^\d\d-\d\d-\d{4}$/.test(r[0]))return;const o=out[r[0]]||(out[r[0]]={});hd.forEach((k,i)=>{if(k&&i>0&&o[k]===undefined){const v=pp(r[i]);if(v!==null&&v!==undefined)o[k]=v;}});});
+  });
+  // extend with newer days from Daily_Changes
+  const dh=(DATA.dailyHeaders||[]).map(keyOf);
+  (DATA.daily||[]).forEach(r=>{if(out[r[0]])return;const o={};dh.forEach((k,i)=>{if(k&&i>3&&r[i]!==null)o[k]=r[i];});if(Object.keys(o).length)out[r[0]]=o;});
+  return Object.keys(out).sort((a,b)=>dmy(a)-dmy(b)).map(d=>({d,v:out[d]}));
+}
+
+function barsChart(host,S,title){
+  host.replaceChildren();
+  const W=host.clientWidth||600,Hh=200,m={l:44,r:8,t:10,b:26};
+  const svg=mk("svg",{viewBox:`0 0 ${W} ${Hh}`,width:W,height:Hh,role:"img","aria-label":title});host.appendChild(svg);
+  if(!S.length){host.textContent="No data";return;}
+  const mx=Math.max(.005,...S.map(s=>Math.abs(s.v)))*1.15,y=v=>m.t+(Hh-m.t-m.b)*(1-(v+mx)/(2*mx)),zero=y(0);
+  [-mx,-mx/2,0,mx/2,mx].forEach(t=>{svg.appendChild(mk("line",{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),stroke:t===0?"var(--axis)":"var(--grid)"}));
+    const tx=mk("text",{x:m.l-6,y:y(t)+4,"text-anchor":"end"});tx.textContent=(t*100).toFixed(1)+"%";svg.appendChild(tx);});
+  const slot=(W-m.l-m.r)/S.length,bw=Math.max(1.5,Math.min(24,slot*.7)),tip=el("div",{cls:"tip"});host.appendChild(tip);
+  const step=Math.max(1,Math.ceil(S.length/8));
+  S.forEach((s,i)=>{
+    const cx=m.l+slot*(i+.5),top=Math.min(y(s.v),zero),h=Math.max(1,Math.abs(y(s.v)-zero)),pos=s.v>=0;
+    const g=mk("g",{class:"bar",tabindex:0,"data-day":s.d,"aria-label":s.d+": "+pct(s.v)});
+    g.appendChild(mk("rect",{x:cx-slot/2,y:m.t,width:slot,height:Hh-m.t-m.b,fill:"transparent"}));
+    g.appendChild(mk("rect",{x:cx-bw/2,y:top,width:bw,height:h,rx:Math.min(2,bw/2),fill:pos?"var(--bar)":"var(--barneg)"}));
+    const show=()=>{tip.replaceChildren(el("div",{cls:"d",text:s.d}),el("b",{text:pct(s.v),cls:clsP(s.v)}));tip.style.display="block";const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,cx-tw/2))+"px";tip.style.top=Math.max(0,top-50)+"px";};
+    g.addEventListener("pointermove",show);g.addEventListener("focus",show);g.addEventListener("pointerleave",()=>tip.style.display="none");g.addEventListener("blur",()=>tip.style.display="none");
+    svg.appendChild(g);
+    if(i%step===0){const t=mk("text",{x:cx,y:Hh-8,"text-anchor":"middle"});t.textContent=s.d.slice(0,5);svg.appendChild(t);}
+  });
+}
+const cumLv=(rows,k)=>{let lvl=100,st=false;return rows.map(r=>{const x=r.v[k];if(x===null||x===undefined)return st?lvl:null;st=true;lvl*=1+x;return lvl;});};
+function heatBg(v,mx){const a=Math.min(.55,Math.abs(v)/mx*.55);return `rgba(${v>=0?"var(--hu)":"var(--hd)"},${a.toFixed(2)})`;}
+function drawPerf(){
+  if(!SHEETS){$("pfNote").textContent="Loading…";return;}
+  const full=perfData();if(!full.length){$("cPerf").textContent="No data in Last_1Y / Daily_Since_Mar15 / Daily_90D";return;}
+  const metaAll=KEYS.map(([k,,name],ci)=>({k,name,idx:k==="M"||k==="S",color:(k==="M"||k==="S")?"var(--ink2)":`var(${SER[ci%SER.length]})`,dash:k==="M"?"7 4":k==="S"?"2 3":null}))
+                 .filter(m=>full.some(r=>r.v[m.k]!==null&&r.v[m.k]!==undefined));
+  let meta=metaAll.filter(m=>!PF_HIDE.has(m.k));if(!meta.length){PF_HIDE.clear();meta=metaAll;}
+  buildChips(metaAll);
+  {const mn=toIso(full[0].d),mxd=toIso(full[full.length-1].d);["pfFrom","pfTo"].forEach(i=>{$(i).min=mn;$(i).max=mxd;});}
+  /* ---- trailing returns (whole history) ---- */
+  const lastD=full[full.length-1].d, lastTs=dmy(lastD), firstD=full[0].d;
+  const wins=[["1M",1],["3M",3],["6M",6],["12M",12]];
+  const lv={};meta.forEach(m=>lv[m.k]=cumLv(full,m.k));
+  const tr=meta.map(m=>{const o={m};const L=lv[m.k],end=L[L.length-1];
+    wins.forEach(([lab,n])=>{const t=new Date(lastTs);t.setMonth(t.getMonth()-n);
+      let i=-1;for(let j=0;j<full.length;j++){if(dmy(full[j].d)<=t.getTime())i=j;else break;}
+      o[lab]=(i>=0&&L[i]!==null)?end/L[i]-1:null;});
+    o.since=end/100-1;return o;});
+  const tv0=$("trTable");tv0.replaceChildren();const t0=el("table");
+  t0.appendChild(el("tr",null,["Fund","1M","3M","6M","12M","Since "+firstD.slice(0,5)].map(h=>el("th",{text:h}))));
+  const cols=["1M","3M","6M","12M","since"];
+  const mxc={};cols.forEach(c=>mxc[c]=Math.max(.001,...tr.map(o=>o[c]===null?0:Math.abs(o[c]))));
+  tr.forEach(o=>{const row=el("tr",null,[el("td",{text:o.m.name,cls:"drill","data-fk":o.m.k})]);
+    cols.forEach(c=>{const v=o[c];const td=el("td",{text:v===null?"n/a":pct(v)});if(v!==null){td.style.background=heatBg(v,mxc[c]);}else td.style.color="var(--ink2)";row.appendChild(td);});
+    t0.appendChild(row);});
+  tv0.appendChild(t0);
+  $("trNote").textContent="As of "+lastD+". History in the sheet starts "+firstD+(tr.some(o=>o["12M"]===null)?" — 12M needs a year of history: run refreshHistoryTabs() in the script to build the Last_1Y tab":"")+". Returns are price (NAV) returns; each period starts from the last trading day on or before the cut-off date.";
+  /* ---- selected range ---- */
+  let rows=full;if(RANGE==="custom"){const f0=$("pfFrom").value?ymd($("pfFrom").value):-Infinity,t0=$("pfTo").value?ymd($("pfTo").value):Infinity;rows=full.filter(r=>{const x=dmy(r.d);return x>=f0&&x<=t0;});if(rows.length<2)rows=full.slice(-2);}else if(RANGE!=="all")rows=full.filter(r=>dmy(r.d)>lastTs-(+RANGE)*86400000);
+  $("pfNote").textContent=rows[0].d+" → "+rows[rows.length-1].d+" · "+rows.length+" trading days";
+  const S=[],DD=[],stats=[];
+  meta.forEach(m=>{
+    const L=cumLv(rows,m.k);const xs=rows.map(r=>r.v[m.k]).filter(x=>x!==null&&x!==undefined);if(!xs.length)return;
+    let pk=-Infinity,pkI=-1,maxdd=0,mdPk=-1,mdTr=-1;const dd=L.map((v,i)=>{if(v===null)return null;if(v>pk){pk=v;pkI=i;}const d=v/pk-1;if(d<maxdd){maxdd=d;mdTr=i;mdPk=pkI;}return d;});
+    const end=L[L.length-1],cur=dd[dd.length-1];
+    let rec=null;if(maxdd<0){const pkL=L[mdPk],trL=L[mdTr];rec=end>=pkL?1:Math.max(0,(end-trL)/(pkL-trL));}
+    const mean=xs.reduce((a,b)=>a+b,0)/xs.length,sd=Math.sqrt(xs.reduce((a,b)=>a+(b-mean)**2,0)/Math.max(1,xs.length-1));
+    S.push({name:m.name,color:m.color,dash:m.dash,values:L});DD.push({name:m.name,color:m.color,dash:m.dash,values:dd});
+    stats.push({m,ret:end/100-1,maxdd,pkD:mdPk>=0?rows[mdPk].d:null,trD:mdTr>=0?rows[mdTr].d:null,cur,rec,vol:sd*Math.sqrt(250),best:Math.max(...xs),worst:Math.min(...xs),up:xs.filter(x=>x>0).length/xs.length});
+  });
+  lineChart($("cPerf"),{title:"Growth of 100",labels:rows.map(r=>r.d),series:S,base:100,yfmt:v=>v.toFixed(0),tfmt:v=>v.toFixed(2),ml:44});
+  lineChart($("cDD"),{title:"Drawdown from peak",labels:rows.map(r=>r.d),series:DD,base:0,cap:0,yfmt:v=>(v*100).toFixed(0)+"%",tfmt:v=>pct(v),ml:44});
+  const lg=$("lgPerf");lg.replaceChildren();
+  S.forEach(s=>{const sp=el("span",null,[el("i")]);sp.firstChild.style.borderColor=s.color;if(s.dash)sp.firstChild.style.borderTopStyle="dashed";sp.appendChild(document.createTextNode(s.name));lg.appendChild(sp);});
+  /* return bars */
+  const host=$("cRet");host.replaceChildren();
+  const W=host.clientWidth||500,rh=32,lw=Math.min(150,W*.4),rw=70,Hh=stats.length*rh+8;
+  const svg=mk("svg",{viewBox:`0 0 ${W} ${Hh}`,width:W,height:Hh,role:"img","aria-label":"Total return by fund"});
+  const mx=Math.max(.001,...stats.map(s=>Math.abs(s.ret))),neg=stats.some(s=>s.ret<0),aw=W-lw-rw,zx=lw+(neg?aw/2:0),sc=(neg?aw/2:aw)/mx;
+  stats.slice().sort((a,b)=>b.ret-a.ret).forEach((s,i)=>{
+    const yy=4+i*rh,w=Math.max(1,Math.abs(s.ret)*sc),pos=s.ret>=0,bh=18,x0=pos?zx:zx-w,r=Math.min(4,w/2);
+    const t=mk("text",{x:0,y:yy+bh/2+4,"data-fk":s.m.k,class:"drill"});t.textContent=s.m.name;svg.appendChild(t);
+    const path=pos?`M${x0},${yy}H${x0+w-r}Q${x0+w},${yy} ${x0+w},${yy+r}V${yy+bh-r}Q${x0+w},${yy+bh} ${x0+w-r},${yy+bh}H${x0}Z`
+                   :`M${x0+w},${yy}H${x0+r}Q${x0},${yy} ${x0},${yy+r}V${yy+bh-r}Q${x0},${yy+bh} ${x0+r},${yy+bh}H${x0+w}Z`;
+    svg.appendChild(mk("path",{d:path,fill:s.m.idx?"var(--axis)":pos?"var(--bar)":"var(--barneg)"}));
+    const v=mk("text",{x:pos?x0+w+6:x0-6,y:yy+bh/2+4,"text-anchor":pos?"start":"end",class:"val"});v.textContent=pct(s.ret);svg.appendChild(v);});
+  svg.appendChild(mk("line",{x1:zx,x2:zx,y1:0,y2:Hh,stroke:"var(--axis)"}));host.appendChild(svg);
+  /* daily % for one fund */
+  const sel=$("pfFund"),prevSel=sel.value;
+  if(sel.options.length!==meta.length){sel.replaceChildren();meta.forEach(m=>sel.appendChild(el("option",{value:m.k,text:m.name})));}
+  if(prevSel&&meta.some(m=>m.k===prevSel))sel.value=prevSel;
+  const fk=sel.value||meta[0].k;
+  barsChart($("cDay"),rows.map(r=>({d:r.d,v:r.v[fk]})).filter(x=>x.v!==null&&x.v!==undefined),"Daily percent change");
+  /* day-by-day table */
+  const ph=$("pfHeat");ph.replaceChildren();const ht=el("table",{cls:"heat"});
+  ht.appendChild(el("tr",null,[el("th",{text:"Date"})].concat(meta.map(m=>el("th",{text:m.name.replace(" Small Cap","").replace(" (index)","*")})))));
+  const hm=Math.max(.01,...rows.flatMap(r=>meta.map(m=>Math.abs(r.v[m.k]||0))));
+  rows.slice().reverse().forEach(r=>ht.appendChild(el("tr",null,[el("td",{text:r.d,cls:"drill","data-day":r.d})].concat(meta.map(m=>{const v=r.v[m.k];if(v===null||v===undefined)return el("td",{text:"–"});const td=el("td",{text:pct(v)});td.style.background=heatBg(v,hm);return td;})))));
+  ph.appendChild(ht);const nt=el("div",{cls:"note",text:"* = index fund"});ph.appendChild(nt);
+  /* risk table */
+  const tv=$("pfTable");tv.replaceChildren();const tb=el("table");
+  tb.appendChild(el("tr",null,["Fund","Return","Max drawdown","Peak → low","Now vs peak","Recovered","Volatility (yr)","Return ÷ Max DD","Worst day","Up days"].map(h=>el("th",{text:h}))));
+  stats.forEach(s=>{const sh=d=>d?d.slice(0,5):"–";
+    tb.appendChild(el("tr",null,[el("td",{text:s.m.name,cls:"drill","data-fk":s.m.k}),el("td",{text:pct(s.ret),cls:clsP(s.ret)}),
+      el("td",{text:s.maxdd<0?pct(s.maxdd):"0.00%",cls:s.maxdd<0?"down":""}),el("td",{text:s.maxdd<0?sh(s.pkD)+" → "+sh(s.trD):"–"}),
+      el("td",{text:Math.abs(s.cur)<.00005?"at peak":pct(s.cur),cls:clsP(s.cur)}),
+      el("td",{text:s.rec===null?"–":(s.rec*100).toFixed(0)+"%"}),el("td",{text:(s.vol*100).toFixed(1)+"%"}),
+      el("td",{text:s.maxdd<0?(s.ret/Math.abs(s.maxdd)).toFixed(2):"–"}),el("td",{text:pct(s.worst),cls:"down"}),el("td",{text:(s.up*100).toFixed(0)+"%"})]));});
+  tv.appendChild(tb);
+}
+$("pfFund").addEventListener("change",drawPerf);
+["pfFrom","pfTo"].forEach(id=>$(id).addEventListener("change",()=>{RANGE=($("pfFrom").value||$("pfTo").value)?"custom":"90";document.querySelectorAll("#rangeBar button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.r===RANGE)));drawPerf();}));
+document.querySelectorAll("#dashRange button").forEach(b=>b.addEventListener("click",()=>{DASH.range=b.dataset.r;DASH.from=DASH.to="";if(DATA)render();}));
+["dFrom","dTo"].forEach(id=>$(id).addEventListener("change",()=>{DASH.from=$("dFrom").value;DASH.to=$("dTo").value;DASH.range=(DASH.from||DASH.to)?"custom":"all";if(DATA)render();}));
+$("dReset").addEventListener("click",()=>{DASH.range="all";DASH.from=DASH.to="";FUND_HIDE.clear();if(DATA)render();});
+["hSort","hShow"].forEach(id=>$(id).addEventListener("change",()=>{if(DATA)render();}));
+document.querySelectorAll("#rangeBar button").forEach(b=>b.addEventListener("click",()=>{RANGE=b.dataset.r;$("pfFrom").value="";$("pfTo").value="";document.querySelectorAll("#rangeBar button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawPerf();}));
+async function ensureSheets(){
+  if(SHEETS)return;
+  try{const j=await fetchJson("sheets");if(!j.ok)throw new Error(j.error);SHEETS=cleanSheets(j.sheets);
+  }catch(e){$("pfNote").textContent="Error: "+e.message;$("shNote").textContent="Error: "+e.message;}
+}
+
+
+/* ---------- Nav Tracker tab (public NAV proxy, no key needed) ---------- */
+const NT_FUNDS=[
+  ["152939","TRUSTMF Small Cap Fund - Direct"],["153912","Helios Small Cap Fund - Direct"],
+  ["154787","Carnelian Small Cap Fund - Direct"],["145137","Invesco India Small Cap Fund - Direct"],
+  ["147919","ITI Small Cap Fund - Direct"],["147623","Motilal Oswal Nifty Smallcap 250 Index"],
+  ["147622","Motilal Oswal Nifty Midcap 150 Index"]].map(a=>({code:a[0],name:a[1]}));
+const ntTs=s=>{const p=String(s).split("-").map(Number);return p[0]>31?new Date(p[0],p[1]-1,p[2]).getTime():new Date(p[2],p[1]-1,p[0]).getTime();};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let NT_BUSY=false, NT_LOADED=false, NT_SORT="def"; const NT_PCT={};
+const NT_HIDE=new Set(),ntShort=n=>n.replace(" Small Cap Fund - Direct","").replace(" Fund - Direct","").replace("Motilal Oswal Nifty ","MOSL ").replace(" Index","");
+function ntBuildChips(){$("ntChips").replaceChildren(chipBar(NT_FUNDS.map(f=>({id:f.code,label:ntShort(f.name),color:colorOfKey(keyOf(f.name))})),NT_HIDE,()=>{ntApplySort();ntCount();}));}
+function ntCount(){const n=NT_FUNDS.filter(f=>!NT_HIDE.has(f.code)).length;if(NT_LOADED&&n<NT_FUNDS.length){const t=$("ntStatus").textContent.replace(/ · showing.*$/,"");$("ntStatus").textContent=t+" · showing "+n+" of "+NT_FUNDS.length;}else $("ntStatus").textContent=$("ntStatus").textContent.replace(/ · showing.*$/,"");}
+function ntApplySort(){const l=$("ntList");NT_FUNDS.forEach(f=>{const r=$("nt-"+f.code);if(r)r.hidden=NT_HIDE.has(f.code);});NT_FUNDS.map((f,i)=>({f,i,p:NT_PCT[f.code]})).sort((a,b)=>{if(NT_SORT==="def")return a.i-b.i;const x=a.p,y=b.p;if(x==null&&y==null)return a.i-b.i;if(x==null)return 1;if(y==null)return -1;return NT_SORT==="best"?y-x:x-y;}).forEach(o=>{const r=$("nt-"+o.f.code);if(r)l.appendChild(r);});}
+async function ntMfapi(code){
+  try{const r=await fetch("https://api.mfapi.in/mf/"+encodeURIComponent(code)+"/latest",{cache:"no-store"});if(!r.ok)return null;
+    const d=((await r.json()).data||[])[0],nav=Number(d&&d.nav);
+    return(!d||!d.date||!isFinite(nav)||nav<=0)?null:{date:d.date,nav};}catch(e){return null;}
+}
+async function ntFetch(f){
+  const [j,fresh]=await Promise.all([
+    fetch(API+"?code="+encodeURIComponent(f.code)+"&_ts="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).catch(e=>({success:false,error:e.message})),
+    ntMfapi(f.code)]);
+  let rows=j.success?(j.data||[]).map(r=>({date:r.nav_date,nav:Number(r.nav)})).filter(r=>r.date&&isFinite(r.nav)).sort((a,b)=>ntTs(b.date)-ntTs(a.date)):[];
+  if(fresh){const top=rows[0];
+    if((!top||ntTs(fresh.date)>ntTs(top.date))&&(!top||Math.abs(fresh.nav/top.nav-1)<0.2))rows=[fresh].concat(rows);}
+  if(!rows.length)throw new Error(j.error||"no NAV data");
+  const t=rows[0],p=rows[1],chg=p?t.nav-p.nav:null;
+  return Object.assign({},f,{nav:t.nav,date:t.date,chg,pct:p&&p.nav?chg/p.nav*100:null});
+}
+async function ntFetchRetry(f){try{return await ntFetch(f);}catch(e){await sleep(500+Math.random()*400);return ntFetch(f);}}
+function ntRow(f,d,flash){
+  const row=$("nt-"+f.code);if(!row)return;row.className="nt"+(flash?" flash":"");row.replaceChildren();
+  if(!d){row.appendChild(el("div",{cls:"er"},[document.createTextNode(f.name+" — couldn't load. ")]));
+    const u=el("u",{text:"Retry"});u.addEventListener("click",async()=>{row.className="nt skel";try{ntRow(f,await ntFetchRetry(f),true);}catch(e){ntRow(f,null);}});row.firstChild.appendChild(u);return;}
+  const dir=d.chg==null?"":d.chg>=0?"up":"down",ar=d.chg==null?"":d.chg>=0?"▲ ":"▼ ";
+  const dt=new Date(ntTs(d.date)).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+  NT_PCT[f.code]=d.pct;row.appendChild(el("div",null,[el("div",Object.assign({text:f.name},fka(f.name,"nm"))),el("div",{cls:"dt",text:dt})]));
+  row.appendChild(el("div",{cls:"rt"},[el("div",{cls:"nv",text:"₹"+d.nav.toFixed(4)}),
+    el("div",{cls:"pl "+dir,text:d.chg==null?"first read":ar+Math.abs(d.chg).toFixed(2)+" ("+Math.abs(d.pct).toFixed(2)+"%)"})]));
+  if(flash)setTimeout(()=>row.classList.remove("flash"),700);
+}
+async function loadNav(force){
+  if(NT_BUSY||(NT_LOADED&&!force))return; NT_BUSY=true;
+  const list=$("ntList"),st=$("ntStatus");
+  if(!NT_LOADED){list.replaceChildren();NT_FUNDS.forEach(f=>list.appendChild(el("div",{cls:"nt skel",id:"nt-"+f.code},[el("div",null,[el("div",{cls:"nm",text:f.name}),el("div",{cls:"dt",text:"loading…"})])])));}
+  st.textContent=force?"Refreshing…":"Loading…";let ok=0;
+  for(const f of NT_FUNDS){try{ntRow(f,await ntFetchRetry(f),force);ok++;}catch(e){ntRow(f,null);}await sleep(200);}
+  st.textContent="Updated "+new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})+" · "+ok+"/"+NT_FUNDS.length+" loaded";
+  NT_LOADED=true;NT_BUSY=false;ntApplySort();ntCount();
+}
+
+/* ====== drill-down drawer, sortable tables, filters ====== */
+const fka=(n,base,extra)=>{const k=keyOf(n);return Object.assign({cls:(base||"")+(k?" drill":"")},extra||{},k?{"data-fk":k,tabindex:0}:{});};
+let DW_LAST=null;
+function openDrawer(title,sub,build){
+  $("dwT").textContent=title;$("dwS").textContent=sub||"";const b=$("dwB");b.replaceChildren();
+  if(!$("drawer").classList.contains("open")){DW_LAST=document.activeElement;}
+  $("drawer").classList.add("open");$("drawer").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";$("drawer").querySelector(".pn").scrollTop=0;
+  build(b);$("dwX").focus();
+}
+function closeDrawer(){$("drawer").classList.remove("open");$("drawer").setAttribute("aria-hidden","true");document.body.style.overflow="";if(DW_LAST&&DW_LAST.focus)try{DW_LAST.focus();}catch(e){}}
+
+/* ---- click-to-sort on every table ---- */
+function sortKey(t){t=String(t).trim();if(t===""||/^(–|-|n\/a)$/i.test(t))return null;
+  if(/^\d\d-\d\d-\d{4}$/.test(t))return dmy(t);
+  const u=t.replace(/[▲▼\s]/g,""),m=u.match(/^([+\-−]?)₹?([\d,]*\.?\d+)(Cr|L|k)?%?/i);
+  if(m&&(m[3]||!/[A-Za-z]/.test(u.slice(m[0].length,m[0].length+1))))return(m[1]&&/[\-−]/.test(m[1])?-1:1)*parseFloat(m[2].replace(/,/g,""))*({cr:1e7,l:1e5,k:1e3}[(m[3]||"").toLowerCase()]||1);
+  return t.toLowerCase();}
+function makeSortable(tb){
+  const rows=[...tb.rows];if(rows.length<4)return;const hr=rows.find(r=>r.querySelector("th"));if(!hr)return;tb.dataset.s="1";
+  [...hr.cells].forEach((th,ci)=>{th.classList.add("sortable");th.tabIndex=0;th.setAttribute("aria-sort","none");
+    const go=()=>{const cur=th.getAttribute("aria-sort"),data=[...tb.rows].filter(r=>r!==hr&&r.cells.length===hr.cells.length&&r.parentNode);
+      const keys=data.map(r=>sortKey(r.cells[ci]?r.cells[ci].textContent:""));const numeric=keys.filter(k=>typeof k==="number").length>=keys.filter(k=>k!==null).length/2;
+      const dir=cur==="none"?(numeric?"descending":"ascending"):cur==="descending"?"ascending":"descending";
+      [...hr.cells].forEach(x=>x.setAttribute("aria-sort","none"));th.setAttribute("aria-sort",dir);
+      const pin=r=>/^total$/i.test(r.cells[0].textContent.trim()),f=dir==="ascending"?1:-1;
+      const idx=new Map(data.map((r,i)=>[r,i]));
+      data.sort((a,b)=>{if(pin(a)!==pin(b))return pin(a)?1:-1;const x=sortKey(a.cells[ci].textContent),y=sortKey(b.cells[ci].textContent);
+        if(x===null&&y===null)return idx.get(a)-idx.get(b);if(x===null)return 1;if(y===null)return -1;
+        if(typeof x==="number"&&typeof y==="number")return(x-y)*f||idx.get(a)-idx.get(b);return String(x).localeCompare(String(y))*f||idx.get(a)-idx.get(b);});
+      data.forEach(r=>r.parentNode.appendChild(r));};
+    th.addEventListener("click",go);th.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});});
+}
+let ENH=0;
+function enhance(){ENH=0;document.querySelectorAll("table:not([data-s])").forEach(makeSortable);
+  document.querySelectorAll("[data-fk]:not([tabindex]),[data-day]:not([tabindex])").forEach(e=>{if(e.namespaceURI!==NS)e.tabIndex=0;});}
+new MutationObserver(()=>{if(!ENH)ENH=requestAnimationFrame(enhance);}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener("click",e=>{const f=e.target.closest("[data-fk]");if(f&&f.getAttribute("data-fk")){openFund(f.getAttribute("data-fk"));return;}
+  const d=e.target.closest("[data-day]");if(d)openDay(d.getAttribute("data-day"));});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("drawer").classList.contains("open")){closeDrawer();return;}
+  if(e.key==="Enter"){const t=e.target.closest&&e.target.closest("[data-fk],[data-day],.drill,.pick,[role=button]");
+    if(t&&!/^(BUTTON|INPUT|SELECT|A|TEXTAREA)$/.test(t.tagName)&&!t.classList.contains("sortable")){e.preventDefault();t.click();}}});
+$("dwX").addEventListener("click",closeDrawer);$("drawer").querySelector(".bk").addEventListener("click",closeDrawer);
+
+/* ---- fund drill-down ---- */
+function fundStats(rows,k){
+  const L=cumLv(rows,k),xs=rows.map(r=>r.v[k]).filter(x=>x!==null&&x!==undefined);if(!xs.length)return null;
+  let pk=-Infinity,maxdd=0;const dd=L.map(v=>{if(v===null)return null;if(v>pk)pk=v;const d=v/pk-1;if(d<maxdd)maxdd=d;return d;});
+  const mean=xs.reduce((a,b)=>a+b,0)/xs.length,sd=Math.sqrt(xs.reduce((a,b)=>a+(b-mean)**2,0)/Math.max(1,xs.length-1));
+  return{L,dd,ret:L[L.length-1]/100-1,maxdd,cur:dd[dd.length-1],vol:sd*Math.sqrt(250),best:Math.max(...xs),worst:Math.min(...xs),up:xs.filter(x=>x>0).length/xs.length,n:xs.length};
+}
+async function openFund(k){
+  if(!DATA)return;await ensureSheets();
+  const full=perfData(),meta=KEYS.find(x=>x[0]===k),h=DATA.holdings.find(x=>keyOf(x.name)===k),name=h?h.name:(meta?meta[2]:k);
+  const d=h&&h.prev>0?(h.nav-h.prev)/h.prev:null;let range="90";
+  openDrawer(name,h?(h.cat+" · "+h.code+" · NAV ₹"+h.nav.toFixed(3)+" ("+h.navDate+")"+(d!==null?" · "+pct(d)+" on the day":"")):"Benchmark index fund",body=>{
+    const draw=()=>{
+      body.replaceChildren();
+      if(h){const t=el("table");t.appendChild(el("tr",null,["Owner","Invested","Value","P&L","Return","Units"].map(x=>el("th",{text:x}))));
+        [["Combined",h.rInv+h.mInv,h.rUnits+h.mUnits],["Rishi",h.rInv,h.rUnits],["Mou",h.mInv,h.mUnits]].filter(o=>o[2]>0).forEach(([o,inv,u])=>{const v=u*h.nav;
+          t.appendChild(el("tr",null,[el("td",{text:o}),el("td",{text:fmtL(inv)}),el("td",{text:fmtL(v)}),el("td",{text:inrS(v-inv),cls:cls(v-inv)}),el("td",{text:pct(inv?(v-inv)/inv:0),cls:clsP(v-inv)}),el("td",{text:u.toLocaleString("en-IN",{maximumFractionDigits:3})})]));});
+        body.appendChild(sec("YOUR POSITION",el("div",{cls:"scroll"},[t])));}
+      const hist=full.filter(r=>r.v[k]!==null&&r.v[k]!==undefined);if(!hist.length){body.appendChild(el("div",{cls:"note",text:"No daily history for this fund yet."}));return;}
+      const lastTs=dmy(hist[hist.length-1].d),rows=range==="all"?hist:hist.filter(r=>dmy(r.d)>lastTs-(+range)*86400000);
+      const tg=el("div",{cls:"toggle",role:"group","aria-label":"Range",style:"margin-bottom:10px"});
+      [["30","30 days"],["90","90 days"],["180","6 months"],["365","1 year"],["all","All"]].forEach(([v,l])=>{const b=el("button",{text:l,"aria-pressed":String(range===v)});b.addEventListener("click",()=>{range=v;draw();});tg.appendChild(b);});body.appendChild(tg);
+      if(rows.length<2){body.appendChild(el("div",{cls:"note",text:"Not enough days in this range."}));return;}
+      const st=fundStats(rows,k),mt=KEYS.find(x=>x[0]===k),ix=k==="M"||k==="S";
+      const g=el("div",{cls:"host"});body.appendChild(sec("GROWTH OF 100",g));
+      const S=[{name:name.replace(/ Fund$/,""),color:ix?"var(--ink2)":"var(--s1)",dash:ix?(k==="M"?"7 4":"2 3"):null,values:st.L}];
+      if(!ix)["M","S"].forEach(o=>{if(rows.some(r=>r.v[o]!==undefined)){const so=fundStats(rows,o);if(so)S.push({name:KEYS.find(x=>x[0]===o)[2],color:"var(--ink2)",dash:o==="M"?"7 4":"2 3",values:so.L});}});
+      lineChart(g,{title:"Growth of 100",labels:rows.map(r=>r.d),series:S,base:100,yfmt:v=>v.toFixed(0),tfmt:v=>v.toFixed(2),ml:44});
+      const lg=el("div",{cls:"legend"});S.forEach(x=>{const sp=el("span",null,[el("i")]);sp.firstChild.style.borderColor=x.color;if(x.dash)sp.firstChild.style.borderTopStyle="dashed";sp.appendChild(document.createTextNode(x.name));lg.appendChild(sp);});g.parentNode.appendChild(lg);
+      const bh=el("div",{cls:"host"});body.appendChild(sec("DAILY % CHANGE — click a bar for that day",bh));
+      barsChart(bh,rows.map(r=>({d:r.d,v:r.v[k]})).filter(x=>x.v!==null&&x.v!==undefined),"Daily percent change");
+      const kp=el("div",{cls:"kpis"},[kpiBox("Return",pct(st.ret),rows[0].d+" → "+rows[rows.length-1].d,clsP(st.ret)),kpiBox("Max drawdown",st.maxdd<0?pct(st.maxdd):"0.00%","now "+(Math.abs(st.cur)<.00005?"at peak":pct(st.cur)+" from peak"),st.maxdd<0?"down":""),
+        kpiBox("Volatility (yr)",(st.vol*100).toFixed(1)+"%","daily swings, annualised"),kpiBox("Up days",(st.up*100).toFixed(0)+"%",st.n+" trading days"),
+        kpiBox("Best day",pct(st.best),"",""),kpiBox("Worst day",pct(st.worst),"","down")]);body.appendChild(kp);
+      const rt=el("table");rt.appendChild(el("tr",null,[el("th",{text:"Date"}),el("th",{text:"Change"})]));
+      hist.slice(-15).reverse().forEach(r=>{const v=r.v[k];rt.appendChild(el("tr",null,[el("td",{text:r.d,cls:"drill","data-day":r.d}),el("td",{text:pct(v),cls:clsP(v)})]));});
+      body.appendChild(sec("LAST 15 DAYS",el("div",{cls:"scroll"},[rt,el("div",{cls:"note",text:"Click a date to see every fund on that day"})])));
+    };
+    draw();
+  });
+}
+
+/* ---- day drill-down ---- */
+function openDay(d){
+  const full=perfData(),i=full.findIndex(r=>r.d===d);if(i<0||!DATA)return;const row=full[i];
+  const wd=new Date(dmy(d)).toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  openDrawer(wd,"What every fund did on this day",body=>{
+    const nv=DATA.nav||[],ni=nv.findIndex(r=>r[0]===d),hdN=DATA.navHeaders||[];
+    const ent=KEYS.filter(([k])=>row.v[k]!==undefined&&row.v[k]!==null).map(([k,,nm])=>{
+      const h=DATA.holdings.find(x=>keyOf(x.name)===k);let imp=null;
+      if(h&&ni>0){const col=hdN.findIndex(x=>keyOf(String(x))===k);if(col>0&&nv[ni][col]!=null&&nv[ni-1][col]!=null)imp=(h.rUnits+h.mUnits)*(nv[ni][col]-nv[ni-1][col]);}
+      return{k,name:h?h.name.replace(/ Fund$/,""):nm,v:row.v[k],imp,idx:k==="M"||k==="S"};}).sort((a,b)=>b.v-a.v);
+    const pr=(DATA.daily||[]).find(r=>r[0]===d),funds=ent.filter(e=>!e.idx);
+    const kp=el("div",{cls:"kpis"});
+    if(pr&&pr[3]!==null&&pr[3]!==undefined)kp.appendChild(kpiBox("Portfolio",pct(pr[3]),pr[2]!==null&&pr[2]!==undefined?inrS(pr[2]):"",clsP(pr[3])));
+    if(funds.length){kp.appendChild(kpiBox("Best fund",pct(funds[0].v),funds[0].name,"up"));kp.appendChild(kpiBox("Worst fund",pct(funds[funds.length-1].v),funds[funds.length-1].name,clsP(funds[funds.length-1].v)));}
+    body.appendChild(kp);
+    const mx=Math.max(.005,...ent.map(e=>Math.abs(e.v))),hasImp=ent.some(e=>e.imp!==null);
+    const t=el("table");t.appendChild(el("tr",null,["Fund","Move"].concat(hasImp?["≈ ₹ impact"]:[],[""]).map(x=>el("th",{text:x}))));
+    ent.forEach(e=>{const f=el("div");f.style.cssText="height:8px;border-radius:4px;width:"+(Math.abs(e.v)/mx*100).toFixed(0)+"%;background:"+(e.v>=0?"var(--bar)":"var(--barneg)");
+      const tr=[el("td",Object.assign({text:e.name+(e.idx?" *":"")},fka(e.name,""))),el("td",{text:pct(e.v),cls:clsP(e.v)})];
+      if(hasImp)tr.push(el("td",{text:e.imp===null?"–":inrS(e.imp),cls:e.imp===null?"":cls(e.imp)}));tr.push(el("td",{style:"min-width:90px"},[f]));t.appendChild(el("tr",null,tr));});
+    body.appendChild(sec("FUNDS THAT DAY",el("div",{cls:"scroll"},[t,el("div",{cls:"note",text:"* = index fund"+(hasImp?" · ₹ impact is an estimate: NAV move × units you hold today":"")})])));
+    const nav=el("div",{cls:"toolbar"});[["‹ Previous day",full[i-1]],["Next day ›",full[i+1]]].forEach(([l,r])=>{const b=el("button",{cls:"lnk",text:l});if(r)b.addEventListener("click",()=>openDay(r.d));else b.disabled=true;nav.appendChild(b);});
+    body.appendChild(nav);
+  });
+}
+
+const colorOfKey=k=>{const i=KEYS.findIndex(x=>x[0]===k);return i<0?"var(--ink2)":`var(${SER[i%SER.length]})`;};
+/* ---- Performance filters: fund chips + custom dates ---- */
+const PF_HIDE=new Set();
+function buildChips(metaAll){const h=$("pfChips");h.replaceChildren(chipBar(metaAll.map(m=>({id:m.k,label:m.name.replace(" (index)",""),color:m.color})),PF_HIDE,drawPerf));}
+
+/* ---------- wiring ---------- */
+function setTab(t){
+  TAB=t;$("fundBar").hidden=!(DATA&&(t==="dash"||t==="hold"));document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
+  ["nav","dash","hold","perf","sheets"].forEach(k=>$("p-"+k).hidden=k!==t);
+  $("ownerBar").querySelector(".toggle").style.visibility=(t==="sheets"||t==="perf"||t==="nav")?"hidden":"visible";
+  if(t==="nav")loadNav();if(t==="dash"&&DATA)render();if(t==="sheets")loadSheets();if(t==="perf"){ensureSheets().then(drawPerf);}
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.t==="sheets"&&TAB==="sheets"&&SHEETS){SH_CUR=null;}setTab(b.dataset.t);}));
+document.querySelectorAll(".toggle button").forEach(b=>b.addEventListener("click",()=>{WHO=b.dataset.w;document.querySelectorAll(".toggle button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();}));
+document.querySelectorAll("#ntSort button").forEach(b=>b.addEventListener("click",()=>{NT_SORT=b.dataset.s;document.querySelectorAll("#ntSort button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));ntApplySort();}));
+$("shBack").addEventListener("click",()=>{SH_CUR=null;drawSheetsHome();});
+document.querySelectorAll("#shMode button").forEach(b=>b.addEventListener("click",()=>{SH_MODE=b.dataset.m;drawSheetDetail();}));
+$("tbl").addEventListener("click",()=>{const t=$("tableView"),show=t.hidden;t.hidden=!show;$("cDaily").hidden=show;$("lgDaily").hidden=show;$("tbl").textContent=show?"Chart view":"Table view";if(!show)dailyBars();});
+$("refresh").addEventListener("click",()=>{if(TAB==="nav")loadNav(true);else load();});
+$("lock").addEventListener("click",()=>{localStorage.removeItem("pfKey");DATA=null;SHEETS=null;showGate();});
+$("keyBtn").addEventListener("click",()=>{const v=$("keyIn").value.trim();if(!v)return;localStorage.setItem("pfKey",v);$("keyIn").value="";load();});
+$("keyIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("keyBtn").click();});
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(DATA&&TAB==="dash")render();if(DATA&&TAB==="perf")drawPerf();},150);});
+ntBuildChips();
+setTab("nav");
+load();
+</script>
+</body>
+</html>
